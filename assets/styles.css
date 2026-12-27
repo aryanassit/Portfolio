@@ -196,3 +196,40 @@ nav .links{overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(249,246,238,.
  .steps button{font-size:13px;padding-right:4px}
  .steps b{display:block;margin:0 0 5px}
 }
+
+/* Project case studies share the portfolio palette and type scale. */
+.case-page .case-hero{padding:70px 0 64px;background:radial-gradient(ellipse at 90% 10%,#466251 0,transparent 48%),#283A30}
+.case-page .case-hero h1{font-size:clamp(48px,7vw,86px);max-width:none}
+.case-back{display:inline-flex;align-items:center;gap:8px;font-size:15px;text-decoration:underline;text-underline-offset:4px;margin-bottom:30px;color:var(--mut)}
+.case-kicker{margin:0 0 14px;color:#D0E4BA;font-size:14px;line-height:1.5}
+.case-intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:48px}
+.case-lead{font-size:clamp(20px,2.3vw,28px);line-height:1.5;max-width:54ch;color:var(--mut);margin:20px 0 0}
+.case-meta{margin:0;border-top:1px solid var(--line)}
+.case-meta div{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.case-meta dt{font-size:13px;color:var(--mut)}
+.case-meta dd{margin:0;font-size:14px;font-weight:500}
+.case-page .case-hero .cta{justify-content:flex-start;margin-top:28px}
+.case-page .case-content{padding:64px 0}
+.case-content+.case-content{border-top:1px solid var(--line)}
+.case-content h2{font-size:clamp(29px,3.6vw,44px);margin:0 0 24px}
+.case-content h3{font-size:clamp(20px,2.4vw,26px);line-height:1.25;margin:0 0 8px}
+.case-content p{color:var(--mut);margin:0 0 18px}
+.case-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.case-block{background:#FFFCF6;border:1px solid var(--line);border-radius:14px;padding:24px}
+.case-block p:last-child{margin-bottom:0}
+.case-block ul{margin:10px 0 0;padding-left:20px;color:var(--mut)}
+.case-block li+li{margin-top:6px}
+.case-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:phase}
+.case-flow li{position:relative;counter-increment:phase;background:#FFFCF6;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.case-flow li::before{display:block;content:counter(phase,decimal-leading-zero);color:var(--hl);font-size:13px;font-weight:600;margin-bottom:16px}
+.case-flow li:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:48%;font-size:18px;color:var(--hl);line-height:1;z-index:1}
+.case-flow strong{display:block;font-size:16px;margin-bottom:8px;line-height:1.35}
+.case-flow span{display:block;color:var(--mut);font-size:14px;line-height:1.5}
+.case-source{border-top:1px solid var(--line);padding-top:18px;margin-top:26px!important;font-size:14px}
+.case-source a{text-underline-offset:4px}
+.case-end{padding:42px 0;background:#E5EADF}
+.case-end .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.case-end h2{font-size:clamp(25px,3.2vw,36px);margin:0}
+.case-end .btn{min-width:158px}
+@media(max-width:860px){.case-page .case-hero{padding:54px 0}.case-intro{grid-template-columns:1fr;gap:28px}.case-page .case-content{padding:48px 0}.case-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.case-flow li:nth-child(2)::after{display:none}}
+@media(max-width:560px){.case-page .case-hero h1{font-size:clamp(40px,11vw,58px)}.case-two,.case-flow{grid-template-columns:1fr}.case-flow li:not(:last-child)::after{content:"↓";right:18px;top:auto;bottom:-16px;display:block}.case-flow li{padding:18px}.case-block{padding:18px}.case-end .wrap{align-items:flex-start;flex-direction:column}.case-page .case-hero .btn{width:100%}}

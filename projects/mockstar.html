@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MockStar | Aryan Sharma Portfolio</title>
+<meta name="description" content="Technical case study of MockStar, a résumé-aware AI mock interview platform built with Next.js, FastAPI, Gemini and Supabase.">
+<meta property="og:title" content="MockStar | Aryan Sharma Portfolio">
+<meta property="og:description" content="Technical case study of MockStar, a résumé-aware AI mock interview platform built with Next.js, FastAPI, Gemini and Supabase.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#283A30">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23676663'/><text x='50' y='70' font-size='62' font-weight='700' text-anchor='middle' fill='%23d5cfc3' font-family='Georgia,serif'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Primary"><div class="wrap">
+ <a class="logo" href="../index.html#home">Aryan Sharma</a>
+ <div class="links"><a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a><a class="res" href="mailto:aryansharma081506@gmail.com?subject=Resume%20request">Résumé</a></div>
+</div></nav>
+<main id="main" tabindex="-1">
+ <header class="case-hero dk"><div class="wrap">
+  <a href="../index.html#projects" class="case-back">← All projects</a>
+  <div class="case-intro">
+   <div><p class="case-kicker">AI interview coach · Team project · Jul–Sep 2026</p><h1>MockStar</h1><p class="case-lead">Résumé-grounded interview practice, recorded answers, and feedback designed around a candidate’s own project experience.</p></div>
+   <dl class="case-meta"><div><dt>Frontend</dt><dd>Next.js · TypeScript</dd></div><div><dt>API &amp; data</dt><dd>FastAPI · Supabase</dd></div><div><dt>AI &amp; vision</dt><dd>Gemini · MediaPipe · OpenCV</dd></div><div><dt>Demo access</dt><dd>Sign-in required</dd></div></dl>
+  </div>
+  <div class="cta"><a class="btn p" href="https://mockstar-7414.vercel.app/" target="_blank" rel="noopener noreferrer">Open demo</a><a class="btn" href="https://github.com/aryanassit/MOCKSTAR" target="_blank" rel="noopener noreferrer">View source</a></div>
+ </div></header>
+ <section class="case-content"><div class="wrap">
+  <h2>The problem and approach</h2>
+  <div class="case-two">
+   <article class="case-block"><h3>Résumé-specific questions</h3><p>Generic interview prompts rarely test a candidate’s own experience. MockStar extracts text from an uploaded PDF and asks Gemini to produce questions grounded in that material.</p></article>
+   <article class="case-block"><h3>Practice and post-session feedback</h3><p>Candidates answer on camera, then review feedback on content and approximate delivery signals. The RAG coach retrieves stored interview feedback to support a more relevant debrief.</p></article>
+  </div>
+ </div></section>
+ <section class="case-content"><div class="wrap">
+  <h2>How the system works</h2>
+  <ol class="case-flow">
+   <li><strong>Upload &amp; select</strong><span>Next.js presents technical or HR rounds; Supabase supports authentication and file storage.</span></li>
+   <li><strong>Generate &amp; record</strong><span>FastAPI and Gemini generate prompts; browser MediaRecorder captures spoken video answers.</span></li>
+   <li><strong>Grade in parallel</strong><span>Gemini evaluates the answer while MediaPipe or OpenCV samples video for delivery signals.</span></li>
+   <li><strong>Review &amp; practise</strong><span>Supabase stores session feedback; the RAG coach uses vector similarity to retrieve context.</span></li>
+  </ol>
+ </div></section>
+ <section class="case-content"><div class="wrap">
+  <h2>My contribution and engineering decisions</h2>
+  <div class="case-two">
+   <article class="case-block"><h3>My focus on the team</h3><p>My documented responsibilities included authentication, frontend UI, browser recording with MediaRecorder, and voice-activity detection.</p><p>I also contributed API refactoring and dashboard visualization changes in the repository’s commit history.</p></article>
+   <article class="case-block"><h3>Resilience and efficiency</h3><ul><li>Run content and vision analysis concurrently rather than serially within each answer.</li><li>Sample video frames to limit unnecessary processing.</li><li>Use fallback Gemini models or a fallback vision engine when a preferred option is unavailable.</li></ul></article>
+  </div>
+  <p class="case-source">Project evidence: <a href="https://github.com/aryanassit/MOCKSTAR" target="_blank" rel="noopener noreferrer">source repository and technical README</a>. Team responsibilities are documented in the README.</p>
+ </div></section>
+ <section class="case-content"><div class="wrap">
+  <h2>Trade-offs and limitations</h2>
+  <div class="case-two">
+   <article class="case-block"><h3>Deferred analysis</h3><p>Heavy AI and vision analysis runs after answers are recorded rather than during the conversation, simplifying the client experience and controlling backend workload.</p></article>
+   <article class="case-block"><h3>Practice feedback, not hiring assessment</h3><p>Computer-vision outputs are estimates affected by lighting, camera angle and model availability. They should not be treated as objective measures of confidence, ability, or employability.</p></article>
+  </div>
+ </div></section>
+ <section class="case-end"><div class="wrap"><h2>Explore another project</h2><a class="btn p" href="../index.html#projects">All projects</a></div></section>
+</main>
+<footer><div class="wrap">Aryan Sharma · <a href="../index.html#contact">Contact</a></div></footer>
+</body>
+</html>
