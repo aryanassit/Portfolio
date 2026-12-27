@@ -233,3 +233,15 @@ nav .links{overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(249,246,238,.
 .case-end .btn{min-width:158px}
 @media(max-width:860px){.case-page .case-hero{padding:54px 0}.case-intro{grid-template-columns:1fr;gap:28px}.case-page .case-content{padding:48px 0}.case-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.case-flow li:nth-child(2)::after{display:none}}
 @media(max-width:560px){.case-page .case-hero h1{font-size:clamp(40px,11vw,58px)}.case-two,.case-flow{grid-template-columns:1fr}.case-flow li:not(:last-child)::after{content:"↓";right:18px;top:auto;bottom:-16px;display:block}.case-flow li{padding:18px}.case-block{padding:18px}.case-end .wrap{align-items:flex-start;flex-direction:column}.case-page .case-hero .btn{width:100%}}
+
+/* Supporting work uses a compact, equal-width catalogue rather than competing with the case studies. */
+.additional-projects{padding-top:20px;border-top:1px solid var(--line)}
+.additional-projects h3{font-size:clamp(25px,3vw,32px);margin-bottom:18px}
+.additional-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.additional-card{background:#FFFCF6;border:1px solid var(--line);border-radius:14px;padding:24px}
+.additional-card .kind{font-size:13px}
+.additional-card h4{font:600 26px/1.2 Fraunces,Georgia,serif;margin:8px 0 12px}
+.additional-card p{margin:0 0 14px;color:var(--mut);font-size:15px}
+.additional-card .chips{margin:16px 0}
+.text-link{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--hl)}
+@media(max-width:600px){.additional-grid{grid-template-columns:1fr}.additional-card{padding:20px}}
