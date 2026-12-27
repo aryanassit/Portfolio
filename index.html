@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<noscript><style>.steps{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +53,7 @@
    <p>It writes interview questions from your résumé, then grades your spoken video answers with Gemini and computer vision that checks eye contact and posture.</p>
    <ul><li>A chat assistant (RAG) answers from your own past feedback</li><li>If one Gemini model is retired or rate-limited, it switches to another</li></ul>
    <div class="nums"><div><b>~50%</b><span>faster grading by running vision and LLM work at the same time</span></div><div><b>~83%</b><span>less vision processing using adaptive frame sampling</span></div></div>
-   <div class="flow" data-flow><div class="steps" role="tablist" aria-label="How MockStar works"><button role="tab" aria-selected="true" class="on" data-t="It starts from your résumé and writes questions about your own experience."><b>1</b>Résumé</button><button role="tab" aria-selected="false" data-t="You record spoken answers on video. Gemini grades what you said, and computer vision checks eye contact and posture."><b>2</b>Record</button><button role="tab" aria-selected="false" data-t="A chat assistant answers from your own past feedback, so you can ask what to practise next."><b>3</b>Debrief</button></div><p class="ft" aria-live="polite"></p></div>
+   <div class="flow" data-flow><div class="steps" role="group" aria-label="How MockStar works"><button type="button" aria-pressed="true" class="on" data-t="It starts from your résumé and writes questions about your own experience."><b>1</b>Résumé</button><button type="button" aria-pressed="false" data-t="You record spoken answers on video. Gemini grades what you said, and computer vision checks eye contact and posture."><b>2</b>Record</button><button type="button" aria-pressed="false" data-t="A chat assistant answers from your own past feedback, so you can ask what to practise next."><b>3</b>Debrief</button></div><p class="ft" aria-live="polite">It starts from your résumé and writes questions about your own experience.</p></div>
    <div class="chips" aria-label="Built with"><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Supabase</span><span>Gemini</span><span>OpenCV</span><span>MediaPipe</span></div>
    <div class="cta"><a class="btn p sm" href="https://mockstar-7414.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="btn sm" href="https://github.com/aryanassit/MOCKSTAR.git" target="_blank" rel="noopener">Code on GitHub</a></div>
    <p class="note">Sign-in is required to try the app. <!-- ADD: team credit and exactly what YOU built --></p>
@@ -64,7 +65,7 @@
   <div>
    <p>It predicts stock trends with an LSTM network, reads market mood from the news with FinBERT, and has an LLM explain the result in plain language.</p>
    <ul><li>React dashboard with Recharts</li><li>FastAPI backend and MongoDB storage</li></ul>
-   <div class="flow" data-flow><div class="steps" role="tablist" aria-label="How NeuroTrade works"><button role="tab" aria-selected="true" class="on" data-t="You choose a stock on the React dashboard."><b>1</b>Pick</button><button role="tab" aria-selected="false" data-t="An LSTM model forecasts the price trend, and FinBERT reads the news and scores the mood."><b>2</b>Analyse</button><button role="tab" aria-selected="false" data-t="An LLM turns both results into a short, plain-language summary."><b>3</b>Explain</button></div><p class="ft" aria-live="polite"></p></div>
+   <div class="flow" data-flow><div class="steps" role="group" aria-label="How NeuroTrade works"><button type="button" aria-pressed="true" class="on" data-t="You choose a stock on the React dashboard."><b>1</b>Pick</button><button type="button" aria-pressed="false" data-t="An LSTM model forecasts the price trend, and FinBERT reads the news and scores the mood."><b>2</b>Analyse</button><button type="button" aria-pressed="false" data-t="An LLM turns both results into a short, plain-language summary."><b>3</b>Explain</button></div><p class="ft" aria-live="polite">You choose a stock on the React dashboard.</p></div>
    <div class="chips" aria-label="Built with"><span>React</span><span>FastAPI</span><span>Python</span><span>Tailwind</span><span>Recharts</span><span>FinBERT</span></div>
    <div class="cta"><a class="btn p sm" href="https://ai-driven-stock-market-sentiment-pr.vercel.app/" target="_blank" rel="noopener">Live demo</a>
    <!-- ADD: <a class="btn sm" href="YOUR_NEUROTRADE_GITHUB_URL" target="_blank" rel="noopener">Code on GitHub</a> --></div>
