@@ -32,10 +32,11 @@ projects/mockstar.html      MockStar technical case study
 projects/neurotrade.html    NeuroTrade technical case study
 assets/styles.css           Shared design system and responsive/print styles
 assets/site.js              Progressive enhancements for the overview
+assets/Aryan-Sharma-Resume.pdf  Authorized public résumé download
 scripts/                    Dependency-free quality checks
 ```
 
-The case studies explain the team's architecture, Aryan's documented or previously provided responsibilities, key design choices, and limitations without inventing performance metrics. They link to the corresponding project repositories. Résumé links use an email request unless the owner explicitly authorizes a downloadable PDF. Project demonstrations may require sign-in or a running backend.
+The case studies explain the team's architecture, Aryan's documented or previously provided responsibilities, key design choices, and limitations without inventing performance metrics. They link to the corresponding project repositories. The [owner-authorized résumé PDF](assets/Aryan-Sharma-Resume.pdf) is served as a local download. Replace it only with an explicitly authorized public copy. Project demonstrations may require sign-in or a running backend.
 
 ## Quality checks
 
