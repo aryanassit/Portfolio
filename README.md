@@ -6,8 +6,9 @@ Personal portfolio for Aryan Sharma, a Computer Science Engineering student at K
 
 | Project | Overview | Links |
 | --- | --- | --- |
-| MockStar | AI-assisted mock interviews and feedback | [Demo](https://mockstar-7414.vercel.app/) · [Repository](https://github.com/aryanassit/MOCKSTAR) |
-| NeuroTrade | Stock trend forecasting and news sentiment research | [Demo](https://ai-driven-stock-market-sentiment-pr.vercel.app/) |
+| MockStar | AI-assisted mock interviews and feedback | [Case study](projects/mockstar.html) · [Demo](https://mockstar-7414.vercel.app/) · [Repository](https://github.com/aryanassit/MOCKSTAR) |
+| NeuroTrade | Stock trend forecasting and news sentiment research | [Case study](projects/neurotrade.html) · [Demo](https://ai-driven-stock-market-sentiment-pr.vercel.app/) · [Team repository](https://github.com/LUcky220529/AI-Driven-Stock-Market-Sentiment-Prediction-System) |
+| FinTrack | Flask finance tracker with transactions, reports and exports | [Repository](https://github.com/aryanassit/FINTRACK_PROJECT) |
 
 The NeuroTrade demo is an educational research project, not investment guidance. Application sign-in may be required for live demos.
 
@@ -23,6 +24,19 @@ python -m http.server 8000
 
 Open http://localhost:8000. On Windows, use `py -m http.server 8000` if needed.
 
+## Site structure
+
+```text
+index.html                  Portfolio overview, skills, education, and contact
+projects/mockstar.html      MockStar technical case study
+projects/neurotrade.html    NeuroTrade technical case study
+assets/styles.css           Shared design system and responsive/print styles
+assets/site.js              Progressive enhancements for the overview
+scripts/                    Dependency-free quality checks
+```
+
+The case studies explain the team's architecture, Aryan's documented or previously provided responsibilities, key design choices, and limitations without inventing performance metrics. They link to the corresponding project repositories. Résumé links use an email request unless the owner explicitly authorizes a downloadable PDF. Project demonstrations may require sign-in or a running backend.
+
 ## Quality checks
 
 Run the dependency-free checks before publishing:
@@ -33,7 +47,7 @@ node --check assets/site.js
 node scripts/check_behavior.cjs
 ```
 
-For visual QA, open the local site at desktop and phone widths, tab through navigation, and select each project workflow step. The résumé links currently use an email request until a PDF is supplied.
+For visual QA, open the overview and both case studies at desktop and phone widths, tab through navigation, select each project workflow step, try the résumé links, and check print preview. The static checks verify local references and cross-page anchors, but do not certify the availability of external demo websites.
 
 ## Maintenance
 
