@@ -37,38 +37,30 @@
 </div></section>
 
 
-<div class="jump-s"><div class="wrap"><div class="jump">
- <a href="#projects" style="--i:0"><i>01</i><em aria-hidden="true">↗</em><b>Work</b><span>Two live AI projects</span></a>
- <a href="#about" style="--i:1"><i>02</i><em aria-hidden="true">↗</em><b>Skills</b><span>Languages, frameworks, tools</span></a>
- <a href="#education" style="--i:2"><i>03</i><em aria-hidden="true">↗</em><b>Education</b><span>Degree and certificates</span></a>
- <a href="#contact" style="--i:3"><i>04</i><em aria-hidden="true">↗</em><b>Contact</b><span>Email, LinkedIn, GitHub</span></a>
-</div></div></div>
-
 <section id="projects" style="padding-top:56px"><div class="wrap">
- <h2 class="rv">Things I’ve built</h2>
+ <h2 class="rv">Selected projects</h2>
 
  <article class="pj rv">
-  <div><span class="no">01</span><h3>MockStar</h3><div class="kind">AI interview coach · Jul–Sep 2026</div></div>
+  <div><h3>MockStar</h3><div class="kind">AI interview coach · Jul–Sep 2026</div></div>
   <div>
    <p>It writes interview questions from your résumé, then grades your spoken video answers with Gemini and computer vision that checks eye contact and posture.</p>
    <ul><li>A chat assistant (RAG) answers from your own past feedback</li><li>If one Gemini model is retired or rate-limited, it switches to another</li></ul>
-   <div class="nums"><div><b>~50%</b><span>faster grading by running vision and LLM work at the same time</span></div><div><b>~83%</b><span>less vision processing using adaptive frame sampling</span></div></div>
+   <div class="highlights"><div><b>Parallel grading</b><span>Vision and language-model analysis run concurrently.</span></div><div><b>Adaptive sampling</b><span>Frames are sampled to reduce repeated vision processing.</span></div></div>
    <div class="flow" data-flow><div class="steps" role="group" aria-label="How MockStar works"><button type="button" aria-pressed="true" class="on" data-t="It starts from your résumé and writes questions about your own experience."><b>1</b>Résumé</button><button type="button" aria-pressed="false" data-t="You record spoken answers on video. Gemini grades what you said, and computer vision checks eye contact and posture."><b>2</b>Record</button><button type="button" aria-pressed="false" data-t="A chat assistant answers from your own past feedback, so you can ask what to practise next."><b>3</b>Debrief</button></div><p class="ft" aria-live="polite">It starts from your résumé and writes questions about your own experience.</p></div>
    <div class="chips" aria-label="Built with"><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Supabase</span><span>Gemini</span><span>OpenCV</span><span>MediaPipe</span></div>
    <div class="cta"><a class="btn p sm" href="https://mockstar-7414.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="btn sm" href="https://github.com/aryanassit/MOCKSTAR.git" target="_blank" rel="noopener">Code on GitHub</a></div>
-   <p class="note">Sign-in is required to try the app. <!-- ADD: team credit and exactly what YOU built --></p>
+   <p class="note">Sign-in is required to try the app.</p>
   </div>
  </article>
 
  <article class="pj rv">
-  <div><span class="no">02</span><h3>NeuroTrade</h3><div class="kind">AI and finance · Jan–Apr 2026</div></div>
+  <div><h3>NeuroTrade</h3><div class="kind">AI and finance · Jan–Apr 2026</div></div>
   <div>
    <p>It predicts stock trends with an LSTM network, reads market mood from the news with FinBERT, and has an LLM explain the result in plain language.</p>
    <ul><li>React dashboard with Recharts</li><li>FastAPI backend and MongoDB storage</li></ul>
    <div class="flow" data-flow><div class="steps" role="group" aria-label="How NeuroTrade works"><button type="button" aria-pressed="true" class="on" data-t="You choose a stock on the React dashboard."><b>1</b>Pick</button><button type="button" aria-pressed="false" data-t="An LSTM model forecasts the price trend, and FinBERT reads the news and scores the mood."><b>2</b>Analyse</button><button type="button" aria-pressed="false" data-t="An LLM turns both results into a short, plain-language summary."><b>3</b>Explain</button></div><p class="ft" aria-live="polite">You choose a stock on the React dashboard.</p></div>
    <div class="chips" aria-label="Built with"><span>React</span><span>FastAPI</span><span>Python</span><span>Tailwind</span><span>Recharts</span><span>FinBERT</span></div>
-   <div class="cta"><a class="btn p sm" href="https://ai-driven-stock-market-sentiment-pr.vercel.app/" target="_blank" rel="noopener">Live demo</a>
-   <!-- ADD: <a class="btn sm" href="YOUR_NEUROTRADE_GITHUB_URL" target="_blank" rel="noopener">Code on GitHub</a> --></div>
+   <div class="cta"><a class="btn p sm" href="https://ai-driven-stock-market-sentiment-pr.vercel.app/" target="_blank" rel="noopener">Live demo</a></div>
    <p class="note">Sign-in is required to try the app. This is a research project, not financial advice.</p>
   </div>
  </article>
@@ -77,7 +69,7 @@
 
 <section id="about" style="padding-top:20px"><div class="wrap two">
  <div class="ab rv">
-  <h2 style="margin-bottom:26px">A bit about me</h2>
+  <h2 style="margin-bottom:26px">About &amp; skills</h2>
   <p>I like building AI features that keep working when something changes.</p>
   <p>In MockStar, that means the app switches Gemini models on its own when one gets retired or rate-limited. In NeuroTrade, it means pairing price forecasts with live news sentiment, so the numbers come with a reason.</p>
   <p>Alongside projects, I study data structures, OOP and web development.</p>
@@ -93,7 +85,7 @@
 </div></section>
 
 <section id="education" style="padding-top:20px"><div class="wrap">
- <h2 class="rv">Where I’ve studied</h2>
+ <h2 class="rv">Education &amp; certifications</h2>
  <div class="ed rv">
   <div><span>2024 – now</span><div><h3>B.Tech, Computer Science Engineering</h3><p>K.R. Mangalam University · CGPA 8.76</p></div></div>
   <div><span>2026</span><div><h3>AWS Cloud Computing Fundamentals</h3><p>Certificate</p></div></div>

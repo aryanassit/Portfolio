@@ -88,18 +88,6 @@ footer .wrap{border-top:1px solid rgba(246,243,236,.25);padding-top:22px}
 .js .rv{transition-delay:var(--d,0s)}
 .js .pj.rv{transition:opacity .8s var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1),background .35s}
 .build{display:flex;align-items:baseline;gap:12px;margin-top:20px;font:500 clamp(20px,2.4vw,28px)/1.35 Fraunces,Georgia,serif;color:var(--mut)}
-/* jump cards */
-.jump-s{padding:0 0 30px;margin-top:-140px;position:relative;z-index:2}
-.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.jump a{position:relative;overflow:hidden;display:block;padding:20px 22px 24px;border:1px solid var(--line);border-radius:12px;background:#E4DFD5;text-decoration:none;color:var(--fg);transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,color .4s;animation:up .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*.09s + .5s)}
-.jump a::before{content:"";position:absolute;inset:0;background:var(--green);transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1)}
-.jump a>*{position:relative}
-.jump a:hover{transform:translateY(-6px);box-shadow:0 20px 32px -20px rgba(43,42,40,.7);color:#F6F3EC}.jump a:hover::before{transform:none}
-.jump i{font:normal 500 14px Fraunces,Georgia,serif;color:var(--mut);transition:color .4s}.jump a:hover i{color:#d5cfc3}
-.jump b{display:block;font:600 26px Fraunces,Georgia,serif;letter-spacing:-.02em;margin:16px 0 2px}
-.jump span{font-size:14px;color:var(--mut);transition:color .4s}.jump a:hover span{color:#EAE5DA}
-.jump em{position:absolute;right:18px;top:16px;font-style:normal;font-size:20px;color:var(--green);transition:transform .4s,color .4s}.jump a:hover em{transform:translate(4px,-4px);color:#d5cfc3}
-@keyframes up{from{opacity:0;transform:translateY(26px)}}
 /* project extras */
 .pj{position:relative}
 .pj::before{content:"";position:absolute;left:0;top:44px;bottom:44px;width:3px;background:#676663;transform:scaleY(0);transform-origin:top;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -140,3 +128,9 @@ footer .wrap{border-top:1px solid rgba(246,243,236,.25);padding-top:22px}
 
 .steps button{min-height:48px;line-height:1.35}
 .steps button:focus-visible{outline-offset:4px}
+
+.highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.highlights>div{padding:16px 18px;border:1px solid var(--line);border-radius:12px}
+.highlights b{display:block;color:var(--fg);font-weight:600;margin-bottom:4px}
+.highlights span{display:block;line-height:1.5;color:var(--mut);font-size:14px}
+@media(max-width:480px){.highlights{grid-template-columns:1fr}}
