@@ -294,3 +294,33 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
  nav .links a:first-child{padding-left:7px}
  nav .links a.res{margin-left:0}
 }
+
+/* Recruiters can print a readable portfolio or individual case study. */
+@media print{
+ @page{margin:16mm}
+ html{scroll-behavior:auto}
+ body{background:#fff!important;color:#1e2923!important;font:11pt/1.45 Arial,sans-serif;overflow:visible}
+ .dk{--fg:#1e2923;--mut:#34453D;--hl:#34453D;--line:#b6c4b8;--bb:#34453D;--bf:#fff;color:#1e2923}
+ nav,.skip,#pg,.social,.cta,.case-back,.case-end,footer,.flow .steps,.flow .ft,.lks{display:none!important}
+ .wrap{max-width:none;padding:0}
+ .hero,.ct,.case-page .case-hero{background:#fff!important;padding:0 0 16pt!important}
+ .hero .hero-layout,.case-intro,.two{display:block}
+ .hero-copy h1,.case-page .case-hero h1{font-size:30pt}
+ .hero-title,.case-lead{color:#34453D;font-size:15pt}
+ .hero-focus{border:1px solid #b6c4b8;margin-top:14pt;padding:12pt}
+ .hero-focus dt,.hero-facts strong,.hero-credentials,.now,.case-kicker,.case-meta dt,.case-meta dd{color:#34453D}
+ .case-meta{margin-top:14pt}
+ .hero-copy .lead,.hero-focus dd{font-size:11pt;color:#34453D}
+ section,#projects,.case-page .case-content{padding:16pt 0!important}
+ h2,h3,h4{break-after:avoid-page}
+ .pj,.case-block,.additional-card,.case-flow li{background:#fff!important;border:1px solid #b6c4b8;box-shadow:none;break-inside:avoid-page}
+ .pj{display:block;padding:12pt;margin-bottom:12pt}
+ .project-role{margin-bottom:10pt}
+ .case-flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:8pt}
+ .case-flow li::after{display:none!important}
+ .case-two,.additional-grid{grid-template-columns:1fr 1fr;gap:8pt}
+ .case-block,.additional-card{padding:10pt}
+ .flow.is-enhanced .flow-fallback,.flow .flow-fallback{display:block!important}
+ .js .rv{opacity:1!important;transform:none!important}
+ .mail{font-size:14pt;overflow-wrap:anywhere}
+}
