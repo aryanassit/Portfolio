@@ -164,3 +164,35 @@ footer{background:#283A30}
 .mail{max-width:100%;overflow-wrap:anywhere;font-size:clamp(24px,4.2vw,48px)}
 .lks a{background:rgba(249,246,238,.04);border-radius:14px}
 @media(max-width:860px){.hero{padding:78px 0 68px}.pj{padding:28px;gap:22px}#projects{padding-top:58px!important}.ct{padding:64px 0}}
+
+/* Responsive navigation and touch layout. */
+html{scroll-padding-top:90px}
+nav .links a{min-height:44px;display:inline-flex;align-items:center;line-height:1.2}
+nav .links{overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(249,246,238,.42) transparent;max-width:100%}
+@media(max-width:860px){
+ html{scroll-padding-top:122px}
+ nav .wrap{height:auto;min-height:100px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding-top:8px;padding-bottom:6px}
+ nav .logo{display:inline-block;font-size:19px}
+ nav .links{width:100%;min-width:0;gap:2px}
+ nav .links a{flex:0 0 auto;padding:8px 10px;font-size:14px}
+ nav .links a:first-child{padding-left:0}
+ nav .links a.res{margin-left:4px}
+ .wrap{padding-inline:22px}
+ .hero .cta .btn{flex:0 1 auto}
+ .two{gap:28px}
+ .lks{gap:12px}
+}
+@media(max-width:480px){
+ .wrap{padding-inline:18px}
+ section{padding:54px 0}
+ .hero{padding:60px 0 56px}
+ h1{font-size:clamp(36px,9.5vw,48px);max-width:100%}
+ .lead{font-size:16px}
+ .hero .cta .btn{width:100%}
+ .pj{padding:22px 18px;border-radius:14px}
+ .lks{grid-template-columns:1fr}
+ .lks a{min-height:78px}
+ .sk div,.ed>div{padding-block:14px}
+ .steps button{font-size:13px;padding-right:4px}
+ .steps b{display:block;margin:0 0 5px}
+}
