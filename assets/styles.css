@@ -139,3 +139,7 @@ footer .wrap{border-top:1px solid rgba(246,243,236,.25);padding-top:22px}
 .lks small{display:block;font-size:13px;opacity:.85}.lks b{display:block;margin-top:6px;font:600 20px Fraunces,Georgia,serif}
 .lks em{position:absolute;right:16px;top:14px;font-style:normal;transition:transform .4s}.lks a:hover em{transform:translate(3px,-3px)}
 @media(max-width:860px){.jump,.lks{grid-template-columns:1fr 1fr}.jump-s{margin-top:-110px}.steps button{font-size:14px}}
+
+/* Keep the first keyboard focus target visible above the sticky header. */
+.skip{position:fixed;top:12px;z-index:100}
+.skip:focus-visible{left:12px;outline:3px solid #fff;outline-offset:3px}
