@@ -5,12 +5,33 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:red
  document.documentElement.classList.add('js');
  setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('in')),4000);
 }
-const links=$$('.links a[href^="#"]');
-addEventListener('scroll',()=>{$('#pg').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
-if ('IntersectionObserver' in window) {
- const so=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
- $$('main section[id]').forEach(s=>so.observe(s));
+const links=$$('.links a[href^="#"]'), sections=$$('main section[id]');
+const progress=$('#pg'), timeline=$('.ed');
+let framePending=false;
+function updateScrollUI(){
+ framePending=false;
+ const range=document.documentElement.scrollHeight-innerHeight;
+ const ratio=range>0?Math.min(1,Math.max(0,scrollY/range)):0;
+ if(progress)progress.style.width=(ratio*100)+'%';
+ const navHeight=$('nav')?.getBoundingClientRect().height||0;
+ let active=sections[0]?.id;
+ for(const section of sections)if(section.getBoundingClientRect().top<=navHeight+80)active=section.id;
+ for(const link of links){
+  const selected=link.getAttribute('href')==='#'+active;
+  link.classList.toggle('on',selected);
+  if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+ }
+ if(timeline){
+  const rect=timeline.getBoundingClientRect();
+  timeline.style.setProperty('--p',rect.height?Math.max(0,Math.min(1,(innerHeight*.7-rect.top)/rect.height)):0);
+ }
 }
+function scheduleScrollUpdate(){
+ if(!framePending){framePending=true;requestAnimationFrame(updateScrollUI);}
+}
+addEventListener('scroll',scheduleScrollUpdate,{passive:true});
+addEventListener('resize',scheduleScrollUpdate);
+updateScrollUI();
 $$('[data-flow]').forEach(flow => {
  const buttons=$$('button',flow), detail=$('.ft',flow);
  if (!buttons.length || !detail) return;
@@ -25,5 +46,3 @@ $$('[data-flow]').forEach(flow => {
  buttons.forEach(button=>button.addEventListener('click',()=>select(button)));
  select(buttons[0]);
 });
-const ed=$('.ed');
-addEventListener('scroll',()=>{const r=ed.getBoundingClientRect();ed.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.7-r.top)/r.height)))},{passive:true});
