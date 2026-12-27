@@ -265,3 +265,11 @@ nav .links{overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(249,246,238,.
 .hero-credentials{font-size:13px;line-height:1.5;color:var(--mut);margin:18px 0 0}
 @media(max-width:900px){.hero .hero-layout{grid-template-columns:1fr;gap:32px}.hero-focus{max-width:560px}.hero-copy h1{font-size:clamp(44px,9vw,68px)}}
 @media(max-width:480px){.hero-focus{padding:22px}.hero-title{font-size:25px}.hero-copy .lead{font-size:16px}}
+
+.project-summary{min-width:0}
+.project-summary .kind{font-size:13px;margin-bottom:12px}
+.project-summary .project-category{font-size:16px;color:var(--mut);line-height:1.4;margin-top:10px}
+.project-role{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.project-role b{display:block;font-size:13px;color:var(--hl);margin-bottom:6px}
+.project-role span{display:block;font-size:14px;line-height:1.5;color:var(--mut)}
+@media(max-width:860px){.project-role{margin-top:14px;padding-top:12px}.project-summary .kind{margin-bottom:8px}}
