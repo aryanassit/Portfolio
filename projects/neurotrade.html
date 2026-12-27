@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeuroTrade | Aryan Sharma Portfolio</title>
+<meta name="description" content="Technical case study of NeuroTrade, a team-built stock trend forecasting and financial news sentiment research dashboard.">
+<meta property="og:title" content="NeuroTrade | Aryan Sharma Portfolio">
+<meta property="og:description" content="Technical case study of NeuroTrade, a team-built stock trend forecasting and financial news sentiment research dashboard.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#283A30">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23676663'/><text x='50' y='70' font-size='62' font-weight='700' text-anchor='middle' fill='%23d5cfc3' font-family='Georgia,serif'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Primary"><div class="wrap">
+ <a class="logo" href="../index.html#home">Aryan Sharma</a>
+ <div class="links"><a href="../index.html#projects">Projects</a><a href="../index.html#about">About</a><a href="../index.html#education">Education</a><a href="../index.html#contact">Contact</a><a class="res" href="mailto:aryansharma081506@gmail.com?subject=Resume%20request">Résumé</a></div>
+</div></nav>
+<main id="main" tabindex="-1">
+ <header class="case-hero dk"><div class="wrap">
+  <a href="../index.html#projects" class="case-back">← All projects</a>
+  <div class="case-intro">
+   <div><p class="case-kicker">Applied machine learning · Team project · Jan–Apr 2026</p><h1>NeuroTrade</h1><p class="case-lead">An educational dashboard combining historical price forecasting, financial news sentiment, and human-readable context.</p></div>
+   <dl class="case-meta"><div><dt>Frontend</dt><dd>React · Recharts</dd></div><div><dt>API &amp; data</dt><dd>FastAPI · MongoDB</dd></div><div><dt>AI models</dt><dd>LSTM · FinBERT · Gemini</dd></div><div><dt>Purpose</dt><dd>Educational research</dd></div></dl>
+  </div>
+  <div class="cta"><a class="btn p" href="https://ai-driven-stock-market-sentiment-pr.vercel.app/" target="_blank" rel="noopener noreferrer">Open demo</a><a class="btn" href="https://www.neurotradeai.tech/" target="_blank" rel="noopener noreferrer">Project website</a><a class="btn" href="https://github.com/LUcky220529/AI-Driven-Stock-Market-Sentiment-Prediction-System" target="_blank" rel="noopener noreferrer">Team source</a></div>
+ </div></header>
+ <section class="case-content"><div class="wrap">
+  <h2>The problem and approach</h2>
+  <div class="case-two">
+   <article class="case-block"><h3>Two kinds of market signals</h3><p>Price charts and financial headlines show different types of information. NeuroTrade brings a time-series forecast and a news-sentiment classification into one educational dashboard.</p></article>
+   <article class="case-block"><h3>One readable result</h3><p>The FastAPI service assembles model outputs and a Gemini-generated news summary, which the React frontend presents using charts and sentiment labels.</p></article>
+  </div>
+ </div></section>
+ <section class="case-content"><div class="wrap">
+  <h2>From ticker to dashboard</h2>
+  <ol class="case-flow">
+   <li><strong>Request</strong><span>Enter a stock ticker in the React dashboard; the client requests prediction data from FastAPI.</span></li>
+   <li><strong>Retrieve</strong><span>Fetch historical prices and relevant financial news, with caching where configured.</span></li>
+   <li><strong>Analyse</strong><span>LSTM estimates a price trend, FinBERT classifies headlines, and Gemini summarizes context.</span></li>
+   <li><strong>Visualize</strong><span>The API delivers a unified response for charts, sentiment, and a plain-language summary.</span></li>
+  </ol>
+ </div></section>
+ <section class="case-content"><div class="wrap">
+  <h2>My contribution and engineering decisions</h2>
+  <div class="case-two">
+   <article class="case-block"><h3>My focus on the team</h3><p>My project responsibilities included React charting and model-related work with tokenization and LSTM. This case study describes the combined work of the team rather than attributing every subsystem to one person.</p></article>
+   <article class="case-block"><h3>Separation of concerns</h3><ul><li>React handles the interactive presentation; FastAPI coordinates inference and data requests.</li><li>Price and text models analyze separate inputs before the results are combined.</li><li>MongoDB caching is documented in the project design to reduce repeated requests.</li></ul></article>
+  </div>
+  <p class="case-source">Project evidence: <a href="https://github.com/LUcky220529/AI-Driven-Stock-Market-Sentiment-Prediction-System" target="_blank" rel="noopener noreferrer">team repository and technical documentation</a>.</p>
+ </div></section>
+ <section class="case-content"><div class="wrap">
+  <h2>Trade-offs and limitations</h2>
+  <div class="case-two">
+   <article class="case-block"><h3>Model uncertainty</h3><p>Financial headlines can be incomplete or ambiguous, and historical price patterns do not guarantee future results. These outputs are experimental signals, not a demonstrated investment strategy.</p></article>
+   <article class="case-block"><h3>Demo availability</h3><p>The project documentation describes a hosted frontend and a backend tunnel for demonstrations. Availability can depend on the backend and third-party data services. This is an educational research project, not financial advice.</p></article>
+  </div>
+ </div></section>
+ <section class="case-end"><div class="wrap"><h2>Explore MockStar</h2><a class="btn p" href="mockstar.html">MockStar case study</a></div></section>
+</main>
+<footer><div class="wrap">Aryan Sharma · <a href="../index.html#contact">Contact</a></div></footer>
+</body>
+</html>
