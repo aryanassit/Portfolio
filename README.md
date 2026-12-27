@@ -23,6 +23,18 @@ python -m http.server 8000
 
 Open http://localhost:8000. On Windows, use `py -m http.server 8000` if needed.
 
+## Quality checks
+
+Run the dependency-free checks before publishing:
+
+```bash
+python scripts/check_portfolio.py
+node --check assets/site.js
+node scripts/check_behavior.cjs
+```
+
+For visual QA, open the local site at desktop and phone widths, tab through navigation, and select each project workflow step. The résumé links currently use an email request until a PDF is supplied.
+
 ## Maintenance
 
 - Keep project descriptions factual and clearly distinguish team work from individual contributions.

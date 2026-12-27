@@ -1,0 +1,78 @@
+// Exercise the portfolio's behavior with a small mocked DOM, without dependencies.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+function element(attrs = {}, rect = {}) {
+  const classes = new Set();
+  const handlers = {};
+  return {
+    attrs: { ...attrs }, dataset: {}, style: { setProperty(k, v) { this[k] = v; } },
+    children: {}, textContent: "",
+    classList: {
+      add(c) { classes.add(c); },
+      toggle(c, enabled) { if (enabled) classes.add(c); else classes.delete(c); },
+      contains(c) { return classes.has(c); },
+    },
+    getAttribute(k) { return this.attrs[k] ?? null; },
+    setAttribute(k, v) { this.attrs[k] = v; },
+    removeAttribute(k) { delete this.attrs[k]; },
+    getBoundingClientRect() { return { top: 0, height: 1, ...rect }; },
+    addEventListener(event, callback) { handlers[event] = callback; },
+    click() { handlers.click?.(); },
+    querySelector(s) { return this.children[s] || null; },
+    querySelectorAll(s) { return this.children[s] || []; },
+  };
+}
+
+const root = element();
+root.scrollHeight = 2000;
+const nav = element({}, { height: 70 });
+const progress = element();
+const timeline = element({}, { top: 800, height: 400 });
+const sectionHome = element({}, { top: 0 }); sectionHome.id = "home";
+const sectionWork = element({}, { top: 650 }); sectionWork.id = "projects";
+const workLink = element({ href: "#projects" });
+const first = element(); first.dataset.t = "Choose a stock.";
+const second = element(); second.dataset.t = "Analyse the trend.";
+const detail = element();
+const flow = element();
+flow.children.button = [first, second]; flow.children[".ft"] = detail;
+const handlers = {};
+const document = {
+  documentElement: root,
+  querySelector(s) { return ({ nav, "#pg": progress, ".ed": timeline })[s] || null; },
+  querySelectorAll(s) {
+    return ({
+      '.links a[href^="#"]': [workLink],
+      "main section[id]": [sectionHome, sectionWork],
+      "[data-flow]": [flow],
+      ".rv": [],
+    })[s] || [];
+  },
+};
+const context = vm.createContext({
+  document, window: {}, innerHeight: 800, scrollY: 0,
+  matchMedia: () => ({ matches: true }),
+  addEventListener: (type, fn) => { handlers[type] = fn; },
+  requestAnimationFrame: fn => fn(),
+});
+vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "assets", "site.js"), "utf8"), context);
+assert.equal(progress.style.width, "0%");
+assert.equal(first.getAttribute("aria-pressed"), "true");
+assert.equal(detail.textContent, first.dataset.t);
+second.click();
+assert.equal(first.getAttribute("aria-pressed"), "false");
+assert.equal(second.getAttribute("aria-pressed"), "true");
+assert.equal(detail.textContent, second.dataset.t);
+sectionWork.getBoundingClientRect = () => ({ top: 90, height: 400 });
+context.scrollY = 600;
+handlers.scroll();
+assert.equal(progress.style.width, "50%");
+assert.equal(workLink.getAttribute("aria-current"), "location");
+assert.equal(workLink.classList.contains("on"), true);
+root.scrollHeight = 800;
+handlers.resize();
+assert.equal(progress.style.width, "0%");
+console.log("Portfolio behavior checks passed: project controls, scroll progress, active navigation, reduced-motion fallback.");
