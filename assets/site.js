@@ -45,4 +45,5 @@ $$('[data-flow]').forEach(flow => {
  };
  buttons.forEach(button=>button.addEventListener('click',()=>select(button)));
  select(buttons[0]);
+ flow.classList.add('is-enhanced');
 });

@@ -273,3 +273,11 @@ nav .links{overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(249,246,238,.
 .project-role b{display:block;font-size:13px;color:var(--hl);margin-bottom:6px}
 .project-role span{display:block;font-size:14px;line-height:1.5;color:var(--mut)}
 @media(max-width:860px){.project-role{margin-top:14px;padding-top:12px}.project-summary .kind{margin-bottom:8px}}
+
+/* The complete workflow remains readable without a running JavaScript bundle. */
+.flow .steps,.flow .ft{display:none}
+.flow.is-enhanced .steps{display:grid}
+.flow.is-enhanced .ft{display:block}
+.flow-fallback{margin:14px 0;padding-left:22px;color:var(--mut);font-size:14px}
+.flow-fallback li{margin-bottom:6px}
+.flow.is-enhanced .flow-fallback{display:none}

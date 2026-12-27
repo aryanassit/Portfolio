@@ -62,6 +62,7 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "assets", "site.js"),
 assert.equal(progress.style.width, "0%");
 assert.equal(first.getAttribute("aria-pressed"), "true");
 assert.equal(detail.textContent, first.dataset.t);
+assert.equal(flow.classList.contains('is-enhanced'), true);
 second.click();
 assert.equal(first.getAttribute("aria-pressed"), "false");
 assert.equal(second.getAttribute("aria-pressed"), "true");
