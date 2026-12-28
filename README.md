@@ -7,7 +7,7 @@ Personal portfolio for Aryan Sharma, a Computer Science Engineering student at K
 | Project | Overview | Links |
 | --- | --- | --- |
 | MockStar | AI-assisted mock interviews and feedback | [Case study](projects/mockstar.html) · [Demo](https://mockstar-7414.vercel.app/) · [Repository](https://github.com/aryanassit/MOCKSTAR) |
-| NeuroTrade | Stock trend forecasting and news sentiment research | [Case study](projects/neurotrade.html) · [Demo](https://ai-driven-stock-market-sentiment-pr.vercel.app/) · [Team repository](https://github.com/LUcky220529/AI-Driven-Stock-Market-Sentiment-Prediction-System) |
+| NeuroTrade | Stock trend forecasting and news sentiment research | [Case study](projects/neurotrade.html) · [Demo](https://www.neurotradeai.tech/) · [Team repository](https://github.com/LUcky220529/AI-Driven-Stock-Market-Sentiment-Prediction-System) |
 | FinTrack | Flask finance tracker with transactions, reports and exports | [Repository](https://github.com/aryanassit/FINTRACK_PROJECT) |
 
 The NeuroTrade demo is an educational research project, not investment guidance. Application sign-in may be required for live demos.
