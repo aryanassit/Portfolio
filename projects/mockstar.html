@@ -47,6 +47,20 @@
    <li><strong>Grade in parallel</strong><span>Gemini evaluates the answer while MediaPipe or OpenCV samples video for delivery signals.</span></li>
    <li><strong>Review &amp; practise</strong><span>Supabase stores session feedback; the RAG coach uses vector similarity to retrieve context.</span></li>
   </ol>
+  <figure class="architecture-map" aria-labelledby="mock-architecture-caption">
+   <figcaption id="mock-architecture-caption"><strong>System architecture</strong><span>Documented service boundaries and data flow</span></figcaption>
+   <div class="arch-node arch-primary"><b>Browser · Next.js</b><span>Résumé upload, interview playback, MediaRecorder + Web Audio capture</span></div>
+   <p class="arch-connector">HTTP requests and uploaded media</p>
+   <div class="arch-node"><b>FastAPI service</b><span>Extracts résumé text, generates interview questions and coordinates analysis</span></div>
+   <p class="arch-connector">Concurrent grading and later retrieval</p>
+   <ul class="arch-branches">
+    <li><b>Gemini</b><span>Question generation and rubric-based content feedback</span></li>
+    <li><b>MediaPipe / OpenCV</b><span>Sampled video frames; delivery-signal estimates and fallback engine</span></li>
+    <li><b>RAG coach</b><span>Gemini embeddings and similarity retrieval over prior feedback</span></li>
+   </ul>
+   <div class="arch-node arch-storage"><b>Supabase</b><span>Authentication, media storage, session records and pgvector retrieval</span></div>
+   <p class="arch-result">The browser receives results for the dashboard; prior session feedback supplies context during the debrief.</p>
+  </figure>
  </div></section>
  <section class="case-content" id="contribution"><div class="wrap">
   <h2>My contribution and engineering decisions</h2>
