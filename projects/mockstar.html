@@ -29,14 +29,17 @@
   </div>
   <div class="cta"><a class="btn p" href="https://mockstar-7414.vercel.app/" target="_blank" rel="noopener noreferrer">Open demo</a><a class="btn" href="https://github.com/aryanassit/MOCKSTAR" target="_blank" rel="noopener noreferrer">View source</a></div>
  </div></header>
- <section class="case-content"><div class="wrap">
+ <div class="case-toc"><div class="wrap" role="navigation" aria-label="Case study sections">
+  <span>On this page</span><a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#contribution">Contribution</a><a href="#limitations">Limitations</a>
+ </div></div>
+ <section class="case-content" id="problem"><div class="wrap">
   <h2>The problem and approach</h2>
   <div class="case-two">
    <article class="case-block"><h3>Résumé-specific questions</h3><p>Generic interview prompts rarely test a candidate’s own experience. MockStar extracts text from an uploaded PDF and asks Gemini to produce questions grounded in that material.</p></article>
    <article class="case-block"><h3>Practice and post-session feedback</h3><p>Candidates answer on camera, then review feedback on content and approximate delivery signals. The RAG coach retrieves stored interview feedback to support a more relevant debrief.</p></article>
   </div>
  </div></section>
- <section class="case-content"><div class="wrap">
+ <section class="case-content" id="architecture"><div class="wrap">
   <h2>How the system works</h2>
   <ol class="case-flow">
    <li><strong>Upload &amp; select</strong><span>Next.js presents technical or HR rounds; Supabase supports authentication and file storage.</span></li>
@@ -45,7 +48,7 @@
    <li><strong>Review &amp; practise</strong><span>Supabase stores session feedback; the RAG coach uses vector similarity to retrieve context.</span></li>
   </ol>
  </div></section>
- <section class="case-content"><div class="wrap">
+ <section class="case-content" id="contribution"><div class="wrap">
   <h2>My contribution and engineering decisions</h2>
   <div class="case-two">
    <article class="case-block"><h3>My focus on the team</h3><p>My documented responsibilities included authentication, frontend UI, browser recording with MediaRecorder, and voice-activity detection.</p><p>I also contributed API refactoring and dashboard visualization changes in the repository’s commit history.</p></article>
@@ -53,7 +56,7 @@
   </div>
   <p class="case-source">Project evidence: <a href="https://github.com/aryanassit/MOCKSTAR" target="_blank" rel="noopener noreferrer">source repository and technical README</a>. Team responsibilities are documented in the README.</p>
  </div></section>
- <section class="case-content"><div class="wrap">
+ <section class="case-content" id="limitations"><div class="wrap">
   <h2>Trade-offs and limitations</h2>
   <div class="case-two">
    <article class="case-block"><h3>Deferred analysis</h3><p>Heavy AI and vision analysis runs after answers are recorded rather than during the conversation, simplifying the client experience and controlling backend workload.</p></article>

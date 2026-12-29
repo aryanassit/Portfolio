@@ -332,3 +332,10 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
 .project-index span{font-size:13px;font-weight:400;color:var(--mut)}
 @media(max-width:760px){.project-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:340px){.project-index{grid-template-columns:1fr}}
+
+.case-toc{background:#E5EADF;border-bottom:1px solid var(--line)}
+.case-toc .wrap{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap;padding-block:10px}
+.case-toc span{font-weight:600;color:var(--mut);font-size:14px;margin-right:auto}
+.case-toc a{display:inline-flex;min-height:44px;align-items:center;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--hl)}
+@media(max-width:600px){.case-toc span{flex:0 0 100%;margin-right:0}.case-toc .wrap{gap:0 14px;padding-block:12px}}
+@media print{.case-toc{display:none}}

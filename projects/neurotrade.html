@@ -29,14 +29,17 @@
   </div>
   <div class="cta"><a class="btn p" href="https://www.neurotradeai.tech/" target="_blank" rel="noopener noreferrer">Open demo</a><a class="btn" href="https://github.com/LUcky220529/AI-Driven-Stock-Market-Sentiment-Prediction-System" target="_blank" rel="noopener noreferrer">Team source</a></div>
  </div></header>
- <section class="case-content"><div class="wrap">
+ <div class="case-toc"><div class="wrap" role="navigation" aria-label="Case study sections">
+  <span>On this page</span><a href="#problem">Problem</a><a href="#architecture">Architecture</a><a href="#contribution">Contribution</a><a href="#limitations">Limitations</a>
+ </div></div>
+ <section class="case-content" id="problem"><div class="wrap">
   <h2>The problem and approach</h2>
   <div class="case-two">
    <article class="case-block"><h3>Two kinds of market signals</h3><p>Price charts and financial headlines show different types of information. NeuroTrade brings a time-series forecast and a news-sentiment classification into one educational dashboard.</p></article>
    <article class="case-block"><h3>One readable result</h3><p>The FastAPI service assembles model outputs and a Gemini-generated news summary, which the React frontend presents using charts and sentiment labels.</p></article>
   </div>
  </div></section>
- <section class="case-content"><div class="wrap">
+ <section class="case-content" id="architecture"><div class="wrap">
   <h2>From ticker to dashboard</h2>
   <ol class="case-flow">
    <li><strong>Request</strong><span>Enter a stock ticker in the React dashboard; the client requests prediction data from FastAPI.</span></li>
@@ -45,7 +48,7 @@
    <li><strong>Visualize</strong><span>The API delivers a unified response for charts, sentiment, and a plain-language summary.</span></li>
   </ol>
  </div></section>
- <section class="case-content"><div class="wrap">
+ <section class="case-content" id="contribution"><div class="wrap">
   <h2>My contribution and engineering decisions</h2>
   <div class="case-two">
    <article class="case-block"><h3>My focus on the team</h3><p>My project responsibilities included React charting and model-related work with tokenization and LSTM. This case study describes the combined work of the team rather than attributing every subsystem to one person.</p></article>
@@ -53,7 +56,7 @@
   </div>
   <p class="case-source">Project evidence: <a href="https://github.com/LUcky220529/AI-Driven-Stock-Market-Sentiment-Prediction-System" target="_blank" rel="noopener noreferrer">team repository and technical documentation</a>.</p>
  </div></section>
- <section class="case-content"><div class="wrap">
+ <section class="case-content" id="limitations"><div class="wrap">
   <h2>Trade-offs and limitations</h2>
   <div class="case-two">
    <article class="case-block"><h3>Model uncertainty</h3><p>Financial headlines can be incomplete or ambiguous, and historical price patterns do not guarantee future results. These outputs are experimental signals, not a demonstrated investment strategy.</p></article>
