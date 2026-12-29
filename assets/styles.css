@@ -373,3 +373,20 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
 .case-related .btn{min-width:0;white-space:normal}
 @media(max-width:760px){.case-end .wrap{flex-direction:column;align-items:flex-start}.case-related{justify-content:flex-start}}
 @media(max-width:480px){.case-related{width:100%;display:grid;grid-template-columns:1fr}.case-related .btn{width:100%}}
+
+/* Content must be allowed to shrink within its grid tracks at narrow widths. */
+.pj{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.pj>*,.two>*,.case-two>*,.additional-grid>*,.case-meta dd,.sk dd{min-width:0}
+.case-meta dd,.sk dd,.pj p,.additional-card p,.case-block p{overflow-wrap:anywhere}
+.case-meta div{grid-template-columns:84px minmax(0,1fr)}
+.sk div{grid-template-columns:140px minmax(0,1fr)}
+.btn.sm{min-height:44px}
+@media(max-width:860px){.pj,.sk div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+ .pj .cta,.additional-card .cta{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ .pj .cta .btn,.additional-card .cta .btn{width:100%;text-align:center}
+ .case-meta div{grid-template-columns:minmax(0,.45fr) minmax(0,1fr);gap:8px}
+ .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .steps button{overflow-wrap:anywhere}
+ .hero-copy h1{font-size:clamp(38px,11vw,54px)}
+}
