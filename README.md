@@ -49,7 +49,7 @@ node --check assets/site.js
 node scripts/check_behavior.cjs
 ```
 
-For visual QA, open the overview and both case studies at desktop and phone widths, tab through navigation, select each project workflow step, try the résumé links, and check print preview. The static checks verify local references and cross-page anchors, but do not certify the availability of external demo websites.
+For visual QA, open the overview and all three case studies at desktop and phone widths, tab through navigation, select each project workflow step, try the résumé links, and check print preview. The static checks also verify the three case studies, captioned architecture figures, distinct homepage action names, cross-case navigation and the current NeuroTrade demo URL. They do not certify the availability of external demo websites.
 
 ## Maintenance
 
