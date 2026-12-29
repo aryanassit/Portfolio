@@ -361,3 +361,10 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
 .arch-branches-two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:690px){.arch-branches-two{grid-template-columns:1fr}}
 @media print{.arch-branches-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.source-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.source-links a{display:flex;flex-direction:column;gap:5px;min-width:0;min-height:64px;padding:14px 16px;background:#FFFCF6;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.source-links a b{font-size:15px;color:var(--hl);text-decoration:underline;text-underline-offset:3px}
+.source-links a span{font-size:13px;color:var(--mut);line-height:1.5}
+.source-links a:hover{border-color:var(--hl)}
+@media(max-width:650px){.source-links{grid-template-columns:1fr}}
