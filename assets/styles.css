@@ -368,3 +368,8 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
 .source-links a span{font-size:13px;color:var(--mut);line-height:1.5}
 .source-links a:hover{border-color:var(--hl)}
 @media(max-width:650px){.source-links{grid-template-columns:1fr}}
+
+.case-related{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+.case-related .btn{min-width:0;white-space:normal}
+@media(max-width:760px){.case-end .wrap{flex-direction:column;align-items:flex-start}.case-related{justify-content:flex-start}}
+@media(max-width:480px){.case-related{width:100%;display:grid;grid-template-columns:1fr}.case-related .btn{width:100%}}
