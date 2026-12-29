@@ -16,6 +16,8 @@ function updateScrollUI(){
  const navHeight=$('nav')?.getBoundingClientRect().height||0;
  let active=sections[0]?.id;
  for(const section of sections)if(section.getBoundingClientRect().top<=navHeight+80)active=section.id;
+ // Short final sections may never reach the sticky-nav threshold.
+ if(range>0 && scrollY>=range-2)active=sections[sections.length-1]?.id;
  for(const link of links){
   const selected=link.getAttribute('href')==='#'+active;
   link.classList.toggle('on',selected);

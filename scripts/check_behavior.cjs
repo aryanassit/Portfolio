@@ -34,6 +34,9 @@ const timeline = element({}, { top: 800, height: 400 });
 const sectionHome = element({}, { top: 0 }); sectionHome.id = "home";
 const sectionWork = element({}, { top: 650 }); sectionWork.id = "projects";
 const workLink = element({ href: "#projects" });
+const contactLink = element({ href: "#contact" });
+const sectionContact = element({}, { top: 550 }); sectionContact.id = "contact";
+sectionContact.getBoundingClientRect = () => ({ top: 550, height: 250 });
 const first = element(); first.dataset.t = "Choose a stock.";
 const second = element(); second.dataset.t = "Analyse the trend.";
 const detail = element();
@@ -45,8 +48,8 @@ const document = {
   querySelector(s) { return ({ nav, "#pg": progress, ".ed": timeline })[s] || null; },
   querySelectorAll(s) {
     return ({
-      '.links a[href^="#"]': [workLink],
-      "main section[id]": [sectionHome, sectionWork],
+      '.links a[href^="#"]': [workLink, contactLink],
+      "main section[id]": [sectionHome, sectionWork, sectionContact],
       "[data-flow]": [flow],
       ".rv": [],
     })[s] || [];
@@ -73,6 +76,11 @@ handlers.scroll();
 assert.equal(progress.style.width, "50%");
 assert.equal(workLink.getAttribute("aria-current"), "location");
 assert.equal(workLink.classList.contains("on"), true);
+context.scrollY = 1200;
+handlers.scroll();
+assert.equal(progress.style.width, "100%");
+assert.equal(contactLink.getAttribute("aria-current"), "location");
+assert.equal(workLink.getAttribute("aria-current"), null);
 root.scrollHeight = 800;
 handlers.resize();
 assert.equal(progress.style.width, "0%");
