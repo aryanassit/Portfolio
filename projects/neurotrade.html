@@ -47,6 +47,19 @@
    <li><strong>Analyse</strong><span>LSTM estimates a price trend, FinBERT classifies headlines, and Gemini summarizes context.</span></li>
    <li><strong>Visualize</strong><span>The API delivers a unified response for charts, sentiment, and a plain-language summary.</span></li>
   </ol>
+  <figure class="architecture-map" aria-labelledby="neuro-architecture-caption">
+   <figcaption id="neuro-architecture-caption"><strong>System architecture</strong><span>From a ticker to a combined research result</span></figcaption>
+   <div class="arch-node arch-primary"><b>React dashboard</b><span>Ticker selection, loading/error state and Recharts visualization</span></div>
+   <p class="arch-connector">GET /predict/{ticker}</p>
+   <div class="arch-node"><b>FastAPI</b><span>Coordinates data retrieval and model inference; checks cached results where configured</span></div>
+   <p class="arch-connector">Independent price and text pipelines</p>
+   <ul class="arch-branches arch-branches-two">
+    <li><b>Historical prices → LSTM</b><span>yfinance close prices, scaling and time-series estimation</span></li>
+    <li><b>Financial headlines → FinBERT</b><span>Headline tokenization, sentiment classification and aggregation</span></li>
+   </ul>
+   <div class="arch-node arch-storage"><b>MongoDB cache + Gemini summary</b><span>Cache can reduce repeated retrieval; Gemini turns headline context into a concise narrative</span></div>
+   <p class="arch-result">A unified JSON response supplies the chart, sentiment result and summary. The outputs remain experimental research signals.</p>
+  </figure>
  </div></section>
  <section class="case-content" id="contribution"><div class="wrap">
   <h2>My contribution and engineering decisions</h2>

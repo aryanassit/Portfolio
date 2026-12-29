@@ -357,3 +357,7 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
 .architecture-map .arch-result{margin:0;font-size:14px;color:var(--mut)}
 @media(max-width:690px){.architecture-map{padding:16px}.arch-branches{grid-template-columns:1fr}.arch-node,.arch-branches li{padding:14px}}
 @media print{.architecture-map{background:#fff;break-inside:avoid-page;padding:10pt;gap:5pt}.arch-primary{background:#fff;color:#26332C}.arch-primary b,.arch-primary span{color:#26332C}.arch-branches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.arch-branches-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:690px){.arch-branches-two{grid-template-columns:1fr}}
+@media print{.arch-branches-two{grid-template-columns:repeat(2,minmax(0,1fr))}}
