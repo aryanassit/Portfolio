@@ -52,6 +52,10 @@ python scripts/check_http.py
 
 For visual QA, open the overview and all three case studies at desktop and phone widths, tab through navigation, select each project workflow step, try the résumé links, and check print preview. The static checks also verify the three case studies, captioned architecture figures, distinct homepage action names, cross-case navigation and the current NeuroTrade demo URL. The local HTTP smoke check serves the actual public files at a repository-style subpath and checks all pages, static assets and the résumé. These checks do not certify the availability of external demo websites.
 
+## Continuous integration
+
+The repository includes a read-only GitHub Actions workflow that runs the same dependency-free checks on pushes to main and pull requests. It uses Python 3.12 and Node.js 22, checks the static HTTP delivery under a repository subpath, and does not deploy or modify the site.
+
 ## Maintenance
 
 - Keep project descriptions factual and clearly distinguish team work from individual contributions.
