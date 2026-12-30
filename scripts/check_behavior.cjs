@@ -8,7 +8,7 @@ function element(attrs = {}, rect = {}) {
   const classes = new Set();
   const handlers = {};
   return {
-    attrs: { ...attrs }, dataset: {}, style: { setProperty(k, v) { this[k] = v; } },
+    attrs: { ...attrs }, writes: 0, dataset: {}, style: { setProperty(k, v) { this[k] = v; } },
     children: {}, textContent: "",
     classList: {
       add(c) { classes.add(c); },
@@ -16,8 +16,8 @@ function element(attrs = {}, rect = {}) {
       contains(c) { return classes.has(c); },
     },
     getAttribute(k) { return this.attrs[k] ?? null; },
-    setAttribute(k, v) { this.attrs[k] = v; },
-    removeAttribute(k) { delete this.attrs[k]; },
+    setAttribute(k, v) { this.writes++; this.attrs[k] = v; },
+    removeAttribute(k) { this.writes++; delete this.attrs[k]; },
     getBoundingClientRect() { return { top: 0, height: 1, ...rect }; },
     addEventListener(event, callback) { handlers[event] = callback; },
     click() { handlers.click?.(); },
@@ -76,6 +76,9 @@ handlers.scroll();
 assert.equal(progress.style.width, "50%");
 assert.equal(workLink.getAttribute("aria-current"), "location");
 assert.equal(workLink.classList.contains("on"), true);
+const writesBefore = workLink.writes;
+handlers.scroll();
+assert.equal(workLink.writes, writesBefore, "Unchanged navigation should not be rewritten.");
 context.scrollY = 1200;
 handlers.scroll();
 assert.equal(progress.style.width, "100%");

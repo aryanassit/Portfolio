@@ -1,33 +1,60 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const links=$$('.links a[href^="#"]'), sections=$$('main section[id]');
-const progress=$('#pg'), timeline=$('.ed');
-let framePending=false;
-function updateScrollUI(){
- framePending=false;
- const range=document.documentElement.scrollHeight-innerHeight;
- const ratio=range>0?Math.min(1,Math.max(0,scrollY/range)):0;
- if(progress)progress.style.width=(ratio*100)+'%';
- const navHeight=$('nav')?.getBoundingClientRect().height||0;
- let active=sections[0]?.id;
- for(const section of sections)if(section.getBoundingClientRect().top<=navHeight+80)active=section.id;
- // Short final sections may never reach the sticky-nav threshold.
- if(range>0 && scrollY>=range-2)active=sections[sections.length-1]?.id;
- for(const link of links){
-  const selected=link.getAttribute('href')==='#'+active;
-  link.classList.toggle('on',selected);
-  if(selected)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+const nav = $('nav');
+const links = $$('.links a[href^="#"]');
+const sections = $$('main section[id]');
+const progress = $('#pg');
+const timeline = $('.ed');
+let framePending = false;
+let lastProgress = null;
+let lastActive = null;
+let lastTimeline = null;
+
+function clampUnit(value) {
+ return Math.min(1, Math.max(0, value));
+}
+
+function updateScrollUI() {
+ framePending = false;
+ // Read the document geometry before mutating any styles or attributes.
+ const range = document.documentElement.scrollHeight - innerHeight;
+ const ratio = range > 0 ? clampUnit(scrollY / range) : 0;
+ const navHeight = nav?.getBoundingClientRect().height || 0;
+ let active = sections[0]?.id;
+ for (const section of sections) {
+  if (section.getBoundingClientRect().top <= navHeight + 80) active = section.id;
  }
- if(timeline){
-  const rect=timeline.getBoundingClientRect();
-  timeline.style.setProperty('--p',rect.height?Math.max(0,Math.min(1,(innerHeight*.7-rect.top)/rect.height)):0);
+ if (range > 0 && scrollY >= range - 2) active = sections[sections.length - 1]?.id;
+ const rect = timeline?.getBoundingClientRect();
+ const timelineRatio = rect?.height ? clampUnit((innerHeight * .7 - rect.top) / rect.height) : 0;
+ // Suppress repeated writes when the scroll position or active section has not changed.
+ if (progress && ratio !== lastProgress) {
+  progress.style.width = (ratio * 100) + '%';
+  lastProgress = ratio;
+ }
+ if (active !== lastActive) {
+  for (const link of links) {
+   const selected = link.getAttribute('href') === '#' + active;
+   link.classList.toggle('on', selected);
+   if (selected) link.setAttribute('aria-current', 'location');
+   else link.removeAttribute('aria-current');
+  }
+  lastActive = active;
+ }
+ if (timeline && timelineRatio !== lastTimeline) {
+  timeline.style.setProperty('--p', timelineRatio);
+  lastTimeline = timelineRatio;
  }
 }
-function scheduleScrollUpdate(){
- if(!framePending){framePending=true;requestAnimationFrame(updateScrollUI);}
+
+function scheduleScrollUpdate() {
+ if (framePending) return;
+ framePending = true;
+ requestAnimationFrame(updateScrollUI);
 }
-addEventListener('scroll',scheduleScrollUpdate,{passive:true});
-addEventListener('resize',scheduleScrollUpdate);
+addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+addEventListener('resize', scheduleScrollUpdate);
 updateScrollUI();
+
 $$('[data-flow]').forEach(flow => {
  const buttons=$$('button',flow), detail=$('.ft',flow);
  if (!buttons.length || !detail) return;
