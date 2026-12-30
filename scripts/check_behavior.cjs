@@ -21,6 +21,8 @@ function element(attrs = {}, rect = {}) {
     getBoundingClientRect() { return { top: 0, height: 1, ...rect }; },
     addEventListener(event, callback) { handlers[event] = callback; },
     click() { handlers.click?.(); },
+    focus() { this.focused = true; },
+    key(key) { let prevented = false; handlers.keydown?.({ key, preventDefault() { prevented = true; } }); return prevented; },
     querySelector(s) { return this.children[s] || null; },
     querySelectorAll(s) { return this.children[s] || []; },
   };
@@ -70,6 +72,13 @@ second.click();
 assert.equal(first.getAttribute("aria-pressed"), "false");
 assert.equal(second.getAttribute("aria-pressed"), "true");
 assert.equal(detail.textContent, second.dataset.t);
+assert.equal(second.key("ArrowRight"), true);
+assert.equal(first.focused, true);
+assert.equal(first.getAttribute("aria-pressed"), "true");
+assert.equal(detail.textContent, first.dataset.t);
+assert.equal(first.key("End"), true);
+assert.equal(second.getAttribute("aria-pressed"), "true");
+assert.equal(second.key("Tab"), false, "Tab must keep ordinary keyboard navigation.");
 sectionWork.getBoundingClientRect = () => ({ top: 90, height: 400 });
 context.scrollY = 600;
 handlers.scroll();

@@ -66,7 +66,20 @@ $$('[data-flow]').forEach(flow => {
   });
   detail.textContent=button.dataset.t;
  };
- buttons.forEach(button=>button.addEventListener('click',()=>select(button)));
+ buttons.forEach((button, index) => {
+  button.addEventListener('click', () => select(button));
+  button.addEventListener('keydown', event => {
+   let next = index;
+   if (event.key === 'ArrowRight') next = (index + 1) % buttons.length;
+   else if (event.key === 'ArrowLeft') next = (index + buttons.length - 1) % buttons.length;
+   else if (event.key === 'Home') next = 0;
+   else if (event.key === 'End') next = buttons.length - 1;
+   else return;
+   event.preventDefault();
+   buttons[next].focus();
+   select(buttons[next]);
+  });
+ });
  select(buttons[0]);
  flow.classList.add('is-enhanced');
 });
