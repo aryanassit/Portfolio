@@ -47,9 +47,10 @@ Run the dependency-free checks before publishing:
 python scripts/check_portfolio.py
 node --check assets/site.js
 node scripts/check_behavior.cjs
+python scripts/check_http.py
 ```
 
-For visual QA, open the overview and all three case studies at desktop and phone widths, tab through navigation, select each project workflow step, try the résumé links, and check print preview. The static checks also verify the three case studies, captioned architecture figures, distinct homepage action names, cross-case navigation and the current NeuroTrade demo URL. They do not certify the availability of external demo websites.
+For visual QA, open the overview and all three case studies at desktop and phone widths, tab through navigation, select each project workflow step, try the résumé links, and check print preview. The static checks also verify the three case studies, captioned architecture figures, distinct homepage action names, cross-case navigation and the current NeuroTrade demo URL. The local HTTP smoke check serves the actual public files at a repository-style subpath and checks all pages, static assets and the résumé. These checks do not certify the availability of external demo websites.
 
 ## Maintenance
 
