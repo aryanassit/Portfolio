@@ -73,20 +73,15 @@ h1{font-size:clamp(36px,5vw,64px);line-height:1.1;letter-spacing:-.03em}
 .mail:hover{background-size:100% 2px}
 footer{background:var(--green);color:#EAE5DA;padding:0 0 28px;font-size:14px}
 footer .wrap{border-top:1px solid rgba(246,243,236,.25);padding-top:22px}
-/* reveal */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.js .rv.in{opacity:1;transform:none}
 @media(max-width:860px){
  .hero{padding:48px 0 230px}.hero .wrap,.pj,.two{grid-template-columns:1fr;gap:34px}
  .pj{padding:34px 20px;margin:0 -20px;gap:20px}section{padding:64px 0}nav .logo{display:none}.sk div,.ed>div{grid-template-columns:1fr;gap:2px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 ::selection{background:#676663;color:#F6F3EC}
 .skip{position:absolute;left:-999px;top:10px;z-index:99;background:#d5cfc3;color:#2B2A28;padding:8px 14px;border-radius:6px}.skip:focus{left:12px}
 .btn:active{transform:scale(.97)}
-.js .rv{transition-delay:var(--d,0s)}
-.js .pj.rv{transition:opacity .8s var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1),background .35s}
 .build{display:flex;align-items:baseline;gap:12px;margin-top:20px;font:500 clamp(20px,2.4vw,28px)/1.35 Fraunces,Georgia,serif;color:var(--mut)}
 /* project extras */
 .pj{position:relative}
@@ -285,7 +280,6 @@ nav .links{overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(249,246,238,.
 /* Visible focus and wrapped navigation even on very narrow phones. */
 nav{--hl:#D3E4C6}
 nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
-.js .rv:focus-within{opacity:1;transform:none;transition-delay:0s}
 @media(max-width:480px){
  html{scroll-padding-top:160px}
  nav .wrap{min-height:0;padding-block:7px}
@@ -321,7 +315,6 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
  .case-two,.additional-grid{grid-template-columns:1fr 1fr;gap:8pt}
  .case-block,.additional-card{padding:10pt}
  .flow.is-enhanced .flow-fallback,.flow .flow-fallback{display:block!important}
- .js .rv{opacity:1!important;transform:none!important}
  .mail{font-size:14pt;overflow-wrap:anywhere}
 }
 

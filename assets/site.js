@@ -1,10 +1,4 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
- const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
- $$('.rv').forEach(e=>io.observe(e));
- document.documentElement.classList.add('js');
- setTimeout(()=>$$('.rv').forEach(e=>e.classList.add('in')),4000);
-}
 const links=$$('.links a[href^="#"]'), sections=$$('main section[id]');
 const progress=$('#pg'), timeline=$('.ed');
 let framePending=false;
