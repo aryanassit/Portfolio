@@ -398,3 +398,16 @@ nav .links a:focus-visible{outline-offset:-3px}
  .steps button[aria-pressed="true"] b{border:2px solid Highlight}
  .links a.on,.links a[aria-current="location"]{text-decoration:underline}
 }
+
+/* A tall sticky header can otherwise cover most of a landscape or zoomed viewport. */
+@media(max-height:520px){
+ nav{position:relative;top:auto}
+ html{scroll-padding-top:18px}
+ #pg{display:none}
+}
+@media(max-width:360px){
+ .hero .social{gap:12px 16px}
+ .case-toc .wrap{gap:0 12px}
+ .case-toc a{min-height:44px}
+ .case-page .case-hero h1{overflow-wrap:anywhere}
+}
