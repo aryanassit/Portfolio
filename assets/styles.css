@@ -383,3 +383,18 @@ nav :focus-visible{outline:2px solid #D3E4C6;outline-offset:2px}
  .steps button{overflow-wrap:anywhere}
  .hero-copy h1{font-size:clamp(38px,11vw,54px)}
 }
+
+/* Clear focus on both palettes; inset navigation rings remain visible inside scroll containers. */
+:focus-visible{outline:3px solid #42674F;outline-offset:3px}
+.dk :focus-visible,nav :focus-visible,footer :focus-visible{outline-color:#D3E4C6}
+nav .links a:focus-visible{outline-offset:-3px}
+.steps button:focus-visible{outline-offset:-3px}
+.skip:focus-visible{outline-color:#283A30;box-shadow:0 0 0 3px #F9F6EE}
+@media(forced-colors:active){
+ :focus-visible,.dk :focus-visible,nav :focus-visible,footer :focus-visible{outline:3px solid Highlight;outline-offset:3px}
+ nav .links a:focus-visible,.steps button:focus-visible{outline-offset:-3px}
+ .btn,.project-index a,.source-links a,.arch-node,.arch-branches li,.case-block,.additional-card{border:1px solid ButtonText}
+ .steps button[aria-pressed="true"],.links a[aria-current="location"]{outline:2px solid Highlight;outline-offset:-2px}
+ .steps button[aria-pressed="true"] b{border:2px solid Highlight}
+ .links a.on,.links a[aria-current="location"]{text-decoration:underline}
+}
