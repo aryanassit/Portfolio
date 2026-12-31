@@ -140,3 +140,22 @@
  .project-index a { min-height: 66px; padding: 11px 12px; }
 }
 @media print { .project-index a { background: #fff; border-left: 1px solid #b6c4b8; } }
+
+/* Native fragment links remain accessible even when view transitions aren't supported. */
+#projects article:target { outline: 2px solid #63856A; outline-offset: 5px; }
+.case-toc a { border-radius: 6px; padding-inline: 5px; }
+body:has(#problem:target) .case-toc a[href="#problem"],
+body:has(#architecture:target) .case-toc a[href="#architecture"],
+body:has(#contribution:target) .case-toc a[href="#contribution"],
+body:has(#implementation:target) .case-toc a[href="#implementation"],
+body:has(#limitations:target) .case-toc a[href="#limitations"] {
+ background: #D1DFCC;
+ color: #283A30;
+ text-decoration-thickness: 2px;
+}
+.case-content:target h2 { text-decoration: underline; text-decoration-color: #9EB49C; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+@media (forced-colors: active) {
+ #projects article:target { outline-color: Highlight; }
+ .case-toc a:focus-visible { outline-color: Highlight; }
+}
+@media print { #projects article:target { outline: none; } .case-content:target h2 { text-decoration: none; } }
