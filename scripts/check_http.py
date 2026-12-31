@@ -37,6 +37,7 @@ def main():
                          ("assets/motion.js", None, b"initViewportMotion"),
                          ("assets/project-filter.js", None, b"initProjectFilter"),
                          ("assets/favicon.svg", "image/svg+xml", b"<svg"),
+                         ("assets/neurotrade-landing.jpg", "image/jpeg", bytes([255,216,255])) ,
                          ("assets/Aryan-Sharma-Resume.pdf", "application/pdf", b"%PDF-")]
                 cases.extend((f"projects/{p.name}", "text/html", b"System architecture")
                              for p in sorted((ROOT / "projects").glob("*.html")))

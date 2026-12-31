@@ -32,3 +32,15 @@
  @media(max-width:480px){.hero .hero-copy h1{font-size:clamp(52px,14vw,71px)}.system-controls{gap:7px}.system-controls button{font-size:12px;gap:5px}}
  @media (forced-colors:active){.system-map.is-ready{display:none}.system-map.is-ready+.stack-fallback-title,.system-map.is-ready~.stack-fallback{display:block}}
 }
+@media screen {
+ .real-preview{margin:0 0 24px;position:relative}
+ .real-preview>a{display:block;overflow:hidden;border-radius:16px;background:#f3f0e6;box-shadow:0 12px 55px #080e1b65}
+ .real-preview img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;object-position:center top;transition:transform .55s var(--motion-ease)}
+ .real-preview a:hover img{transform:scale(1.025)}
+ .real-preview figcaption{font:400 11px/1.5 var(--mono);color:var(--mut);padding:9px 0 0}
+ .real-preview figcaption a{color:var(--accent)}
+ #neurotrade .project-story{padding-top:0}
+ .feature-flow.is-enhanced .work-visual{margin-top:32px}
+ @media(max-width:830px){.real-preview img{max-height:none}}
+}
+@media print{.real-preview{display:none}}
