@@ -57,3 +57,31 @@
   animation: none !important;
  }
 }
+
+/* The hero remains fully readable throughout the finite entrance sequence. */
+.hero, .case-page .case-hero {
+ background:
+  radial-gradient(ellipse at 78% 0%, rgba(100,145,113,.36), transparent 50%),
+  radial-gradient(ellipse at 5% 105%, rgba(74,113,90,.28), transparent 42%),
+  #283A30;
+}
+.hero-focus {
+ background: linear-gradient(145deg, rgba(249,246,238,.095), rgba(249,246,238,.025));
+ box-shadow: 0 24px 60px -42px rgba(0,0,0,.72);
+}
+@keyframes portfolio-hero-arrive {
+ from { transform: translateY(13px); opacity: .94; }
+ to { transform: none; opacity: 1; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+ .hero-copy, .case-intro > div {
+  animation: portfolio-hero-arrive var(--motion-slow) var(--motion-ease) both;
+ }
+ .hero-focus, .case-meta {
+  animation: portfolio-hero-arrive var(--motion-slow) 90ms var(--motion-ease) both;
+ }
+ .case-hero .cta {
+  animation: portfolio-hero-arrive var(--motion-medium) 110ms var(--motion-ease) both;
+ }
+}
+@media print { .hero, .case-page .case-hero { background: #fff !important; } .hero-focus { box-shadow: none; background: #fff; } }
