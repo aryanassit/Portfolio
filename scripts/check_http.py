@@ -31,6 +31,7 @@ def main():
                          ("assets/site.js", None, b"scheduleScrollUpdate"),
                          ("assets/motion.css", "text/css", b"portfolio-hero-arrive"),
                          ("assets/design.css", "text/css", b".work-visual"),
+                         ("assets/flow-colors.css", "text/css", b".hero::before"),
                          ("assets/motion.js", None, b"initViewportMotion"),
                          ("assets/project-filter.js", None, b"initProjectFilter"),
                          ("assets/favicon.svg", "image/svg+xml", b"<svg"),

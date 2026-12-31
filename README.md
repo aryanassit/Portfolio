@@ -81,3 +81,5 @@ The repository includes a read-only GitHub Actions workflow that runs the same d
 ### Visual system
 
 The screen-only editorial art direction is in `assets/design.css`. It layers the existing responsive and print foundations with large typography, square-edged layouts, project-specific schematic illustrations and a restrained forest-green accent. The diagrams are conceptual descriptions of actual functionality, not screenshots or fabricated output. The existing workflow controls update their highlighted stage without extra dependencies.
+
+The flowing multicolor screen palette is layered in `assets/flow-colors.css`: one continuous aurora background, transparent section surfaces and open workflow controls, with static/reduced-motion and forced-color fallbacks. The print view is unchanged.
