@@ -120,3 +120,23 @@
  .filter-options button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
 }
 @media print { .project-filter { display: none !important; } #projects [data-project-kind][hidden], #projects [data-project-web-group][hidden] { display: revert !important; } }
+
+/* The project switcher is a single, coherent interactive surface. */
+.project-filter { background: #E5EADF; border: 1px solid var(--line); border-radius: 14px; padding: 12px 15px; }
+.project-index a {
+ position: relative; min-height: 74px; justify-content: center;
+ border-left: 3px solid #8EA88C;
+ background: linear-gradient(135deg,#FFFCF6,#F3F5EC);
+}
+.project-index a[data-project-jump="web"] { border-left-color: #B8AA8D; background: linear-gradient(135deg,#FFFCF6,#F6F0E4); }
+.project-index a span { line-height: 1.35; }
+.filter-options button { transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease, border-color var(--motion-fast) ease; }
+.filter-options button:hover { border-color: #42674F; }
+.pj:focus-within, .additional-card:focus-within { border-color: #63856A; }
+@media (max-width:480px) {
+ .project-filter { padding: 11px; margin-top: -9px; }
+ .filter-options { width: 100%; }
+ .filter-options button { flex: 1 1 auto; padding-inline: 11px; }
+ .project-index a { min-height: 66px; padding: 11px 12px; }
+}
+@media print { .project-index a { background: #fff; border-left: 1px solid #b6c4b8; } }
