@@ -33,6 +33,9 @@ projects/neurotrade.html    NeuroTrade technical case study
 projects/fintrack.html      FinTrack technical case study
 assets/styles.css           Shared design system and responsive/print styles
 assets/site.js              Progressive enhancements for the overview
+assets/motion.css           Shared motion, view transitions and interaction styles
+assets/motion.js            One-time, non-blocking viewport motion
+assets/project-filter.js    Accessible homepage project category browsing
 assets/Aryan-Sharma-Resume.pdf  Authorized public résumé download
 scripts/                    Dependency-free quality checks
 ```
@@ -47,10 +50,18 @@ Run the dependency-free checks before publishing:
 python scripts/check_portfolio.py
 node --check assets/site.js
 node scripts/check_behavior.cjs
+node --check assets/motion.js
+node scripts/check_motion.cjs
+node --check assets/project-filter.js
+node scripts/check_project_filter.cjs
 python scripts/check_http.py
 ```
 
 For visual QA, open the overview and all three case studies at desktop and phone widths, tab through navigation, select each project workflow step, try the résumé links, and check print preview. The static checks also verify the three case studies, captioned architecture figures, distinct homepage action names, cross-case navigation and the current NeuroTrade demo URL. The local HTTP smoke check serves the actual public files at a repository-style subpath and checks all pages, static assets and the résumé. These checks do not certify the availability of external demo websites.
+
+## Interaction and motion
+
+The site preserves readable content without JavaScript. Project categories filter the overview only after the script is ready; native deep links restore filtered-out cards. Entrance motion is short and non-blocking, keyboard controls work independently, and CSS/JS motion respects the operating system reduced-motion preference. Same-origin view transitions are a progressive enhancement: unsupported browsers navigate normally.
 
 ## Continuous integration
 

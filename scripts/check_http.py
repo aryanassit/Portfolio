@@ -29,6 +29,9 @@ def main():
                 cases = [("", "text/html", b"Aryan Sharma"),
                          ("assets/styles.css", "text/css", b".architecture-map"),
                          ("assets/site.js", None, b"scheduleScrollUpdate"),
+                         ("assets/motion.css", "text/css", b"portfolio-hero-arrive"),
+                         ("assets/motion.js", None, b"initViewportMotion"),
+                         ("assets/project-filter.js", None, b"initProjectFilter"),
                          ("assets/favicon.svg", "image/svg+xml", b"<svg"),
                          ("assets/Aryan-Sharma-Resume.pdf", "application/pdf", b"%PDF-")]
                 cases.extend((f"projects/{p.name}", "text/html", b"System architecture")
