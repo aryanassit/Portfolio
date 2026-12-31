@@ -88,3 +88,20 @@
 
 /* A full-width bar scaled on the compositor avoids animating layout. */
 #pg { width: 100%; transform: scaleX(0); transform-origin: left center; }
+
+.flow.is-enhanced .steps { gap: 4px; }
+.flow.is-enhanced .steps button {
+ border-radius: 7px 7px 0 0;
+ padding-left: 6px;
+}
+.flow.is-enhanced .steps button[aria-pressed="true"] {
+ background: #EDF2E8;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+ .flow.is-enhanced .steps button {
+  transition: background-color var(--motion-fast) ease, color var(--motion-fast) ease;
+ }
+}
+@media (forced-colors: active) {
+ .flow.is-enhanced .steps button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

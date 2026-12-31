@@ -58,13 +58,26 @@ updateScrollUI();
 $$('[data-flow]').forEach(flow => {
  const buttons=$$('button',flow), detail=$('.ft',flow);
  if (!buttons.length || !detail) return;
+ let selectedButton = null;
+ let detailAnimation = null;
  const select = button => {
+  const changed = selectedButton !== null && selectedButton !== button;
   buttons.forEach(item => {
    const active=item===button;
    item.classList.toggle('on',active);
    item.setAttribute('aria-pressed',String(active));
   });
   detail.textContent=button.dataset.t;
+  selectedButton = button;
+  if (changed && typeof matchMedia === 'function' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+      typeof detail.animate === 'function') {
+   detailAnimation?.cancel();
+   detailAnimation = detail.animate(
+    [{ transform: 'translateY(5px)', opacity: .92 }, { transform: 'none', opacity: 1 }],
+    { duration: 220, easing: 'cubic-bezier(.22,.72,.22,1)', fill: 'none' }
+   );
+  }
  };
  buttons.forEach((button, index) => {
   button.addEventListener('click', () => select(button));
