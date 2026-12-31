@@ -105,3 +105,18 @@
 @media (forced-colors: active) {
  .flow.is-enhanced .steps button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
+
+#projects [hidden] { display: none !important; }
+.project-filter { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: -15px 0 22px; }
+.filter-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-options button {
+ font: 500 14px/1.25 Inter, system-ui, sans-serif;
+ min-height: 44px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
+ background: #FFFCF6; color: var(--fg); cursor: pointer;
+}
+.filter-options button[aria-pressed="true"] { color: #F9F6EE; background: #34453D; border-color: #34453D; }
+.filter-result { color: var(--mut); font-size: 14px; margin: 0; }
+@media (forced-colors: active) {
+ .filter-options button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+}
+@media print { .project-filter { display: none !important; } #projects [data-project-kind][hidden], #projects [data-project-web-group][hidden] { display: revert !important; } }

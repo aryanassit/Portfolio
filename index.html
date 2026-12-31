@@ -78,14 +78,22 @@
 
 <section id="projects" style="padding-top:56px"><div class="wrap">
  <h2>Selected projects</h2>
+ <div class="project-filter" data-project-filter hidden>
+  <div class="filter-options" role="group" aria-label="Filter projects">
+   <button type="button" data-project-filter-value="all" aria-pressed="true">All projects</button>
+   <button type="button" data-project-filter-value="ai" aria-pressed="false">AI &amp; ML</button>
+   <button type="button" data-project-filter-value="web" aria-pressed="false">Web apps</button>
+  </div>
+  <p class="filter-result" aria-live="polite" aria-atomic="true">4 projects shown</p>
+ </div>
  <div class="project-index" role="navigation" aria-label="Jump to project">
-  <a href="#mockstar">MockStar <span>AI interviews</span></a>
-  <a href="#neurotrade">NeuroTrade <span>Applied ML</span></a>
-  <a href="#fintrack">FinTrack <span>Finance tracking</span></a>
-  <a href="#librohub">LibroHub <span>Book management</span></a>
+  <a href="#mockstar" data-project-jump="ai">MockStar <span>AI interviews</span></a>
+  <a href="#neurotrade" data-project-jump="ai">NeuroTrade <span>Applied ML</span></a>
+  <a href="#fintrack" data-project-jump="web">FinTrack <span>Finance tracking</span></a>
+  <a href="#librohub" data-project-jump="web">LibroHub <span>Book management</span></a>
  </div>
 
- <article class="pj" id="mockstar">
+ <article class="pj" id="mockstar" data-project-kind="ai">
   <div class="project-summary"><div class="kind">Jul–Sep 2026 · Team project</div><h3>MockStar</h3><div class="project-category">AI interview coach</div><div class="project-role"><b>My focus</b><span>Authentication, frontend UI, video recording and voice-activity detection</span></div></div>
   <div>
    <p>Résumé-specific interview questions, recorded video answers and rubric-based feedback. Gemini evaluates answer content, while computer vision estimates delivery cues; these signals are for practice, not hiring decisions.</p>
@@ -98,7 +106,7 @@
   </div>
  </article>
 
- <article class="pj" id="neurotrade">
+ <article class="pj" id="neurotrade" data-project-kind="ai">
   <div class="project-summary"><div class="kind">Jan–Apr 2026 · Team project</div><h3>NeuroTrade</h3><div class="project-category">Machine learning &amp; financial research</div><div class="project-role"><b>My focus</b><span>React charting and model-related work</span></div></div>
   <div>
    <p>An educational dashboard combining LSTM price-trend estimates, FinBERT headline sentiment and a Gemini-generated summary. The models analyze different inputs and present research signals rather than trading recommendations.</p>
@@ -109,11 +117,11 @@
    <p class="note">This is an educational research project, not financial advice. The demo may depend on sign-in and backend availability.</p>
   </div>
  </article>
- <div class="additional-projects">
-  <h3>Additional projects</h3>
+ <div class="additional-projects" data-project-web-group>
+  <h3>Web applications</h3>
   <div class="additional-grid">
-   <article class="additional-card" id="fintrack"><div class="kind">Finance dashboard</div><h4>FinTrack</h4><p>Personal finance tracking with transaction CRUD, category and monthly summaries, and CSV/PDF exports.</p><div class="chips" aria-label="Built with"><span>Flask</span><span>SQLite</span><span>JavaScript</span><span>Chart.js</span></div><div class="cta"><a class="btn p sm" href="projects/fintrack.html" aria-label="FinTrack case study">Case study</a><a class="btn sm" href="https://github.com/aryanassit/FINTRACK_PROJECT" target="_blank" rel="noopener noreferrer">View repository</a></div></article>
-   <article class="additional-card" id="librohub"><div class="kind">Book management</div><h4>LibroHub</h4><p>A book-management project exploring catalog organization and library workflows.</p></article>
+   <article class="additional-card" id="fintrack" data-project-kind="web"><div class="kind">Finance dashboard</div><h4>FinTrack</h4><p>Personal finance tracking with transaction CRUD, category and monthly summaries, and CSV/PDF exports.</p><div class="chips" aria-label="Built with"><span>Flask</span><span>SQLite</span><span>JavaScript</span><span>Chart.js</span></div><div class="cta"><a class="btn p sm" href="projects/fintrack.html" aria-label="FinTrack case study">Case study</a><a class="btn sm" href="https://github.com/aryanassit/FINTRACK_PROJECT" target="_blank" rel="noopener noreferrer">View repository</a></div></article>
+   <article class="additional-card" id="librohub" data-project-kind="web"><div class="kind">Book management</div><h4>LibroHub</h4><p>A book-management project exploring catalog organization and library workflows.</p></article>
   </div>
  </div>
 </div></section>
@@ -161,6 +169,7 @@
 <footer><div class="wrap">Aryan Sharma</div></footer>
 
 <script src="assets/site.js" defer></script>
+<script src="assets/project-filter.js" defer></script>
 <script src="assets/motion.js" defer></script>
 </body>
 </html>
