@@ -1,0 +1,32 @@
+/* Portfolio motion system. The base stylesheet remains the no-animation design. */
+:root {
+ --motion-fast: 160ms;
+ --motion-medium: 300ms;
+ --motion-slow: 580ms;
+ --motion-ease: cubic-bezier(.22,.72,.22,1);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+ .btn, .project-index a, .source-links a, .case-toc a {
+  transition: transform var(--motion-medium) var(--motion-ease),
+   background-color var(--motion-fast) ease, border-color var(--motion-fast) ease,
+   color var(--motion-fast) ease, box-shadow var(--motion-medium) var(--motion-ease);
+ }
+ .btn:active { transform: scale(.98); }
+ @media (hover: hover) and (pointer: fine) {
+  .project-index a:hover, .source-links a:hover {
+   transform: translateY(-3px);
+   box-shadow: 0 12px 24px -18px rgba(38,51,44,.55);
+  }
+  .btn:hover { transform: translateY(-2px); }
+ }
+ .btn:focus-visible, .project-index a:focus-visible, .source-links a:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--hl) 22%, transparent);
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ *, *::before, *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+ }
+}
