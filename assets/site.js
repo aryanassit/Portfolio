@@ -28,7 +28,7 @@ function updateScrollUI() {
  const timelineRatio = rect?.height ? clampUnit((innerHeight * .7 - rect.top) / rect.height) : 0;
  // Suppress repeated writes when the scroll position or active section has not changed.
  if (progress && ratio !== lastProgress) {
-  progress.style.width = (ratio * 100) + '%';
+  progress.style.transform = 'scaleX(' + ratio + ')';
   lastProgress = ratio;
  }
  if (active !== lastActive) {

@@ -85,3 +85,6 @@
  }
 }
 @media print { .hero, .case-page .case-hero { background: #fff !important; } .hero-focus { box-shadow: none; background: #fff; } }
+
+/* A full-width bar scaled on the compositor avoids animating layout. */
+#pg { width: 100%; transform: scaleX(0); transform-origin: left center; }

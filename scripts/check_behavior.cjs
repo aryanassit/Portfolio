@@ -64,7 +64,7 @@ const context = vm.createContext({
   requestAnimationFrame: fn => fn(),
 });
 vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "assets", "site.js"), "utf8"), context);
-assert.equal(progress.style.width, "0%");
+assert.equal(progress.style.transform, "scaleX(0)");
 assert.equal(first.getAttribute("aria-pressed"), "true");
 assert.equal(detail.textContent, first.dataset.t);
 assert.equal(flow.classList.contains('is-enhanced'), true);
@@ -82,7 +82,7 @@ assert.equal(second.key("Tab"), false, "Tab must keep ordinary keyboard navigati
 sectionWork.getBoundingClientRect = () => ({ top: 90, height: 400 });
 context.scrollY = 600;
 handlers.scroll();
-assert.equal(progress.style.width, "50%");
+assert.equal(progress.style.transform, "scaleX(0.5)");
 assert.equal(workLink.getAttribute("aria-current"), "location");
 assert.equal(workLink.classList.contains("on"), true);
 const writesBefore = workLink.writes;
@@ -90,10 +90,10 @@ handlers.scroll();
 assert.equal(workLink.writes, writesBefore, "Unchanged navigation should not be rewritten.");
 context.scrollY = 1200;
 handlers.scroll();
-assert.equal(progress.style.width, "100%");
+assert.equal(progress.style.transform, "scaleX(1)");
 assert.equal(contactLink.getAttribute("aria-current"), "location");
 assert.equal(workLink.getAttribute("aria-current"), null);
 root.scrollHeight = 800;
 handlers.resize();
-assert.equal(progress.style.width, "0%");
+assert.equal(progress.style.transform, "scaleX(0)");
 console.log("Portfolio behavior checks passed: project controls, scroll progress, active navigation, reduced-motion fallback.");
