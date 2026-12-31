@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/motion.css">
 <link rel="stylesheet" href="assets/design.css">
 <link rel="stylesheet" href="assets/flow-colors.css">
+<link rel="stylesheet" href="assets/workbench.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -70,8 +71,18 @@
   <div class="social"><a href="https://github.com/aryanassit" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/aryan-sharma0815" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://leetcode.com/u/aryannsharma01/" target="_blank" rel="noopener noreferrer">LeetCode</a><a href="mailto:aryansharma081506@gmail.com">Email</a></div>
  </div>
  <aside class="hero-focus" aria-label="Technical focus and academic background">
-  <h2>Technical focus</h2>
-  <dl><div><dt>Frontend</dt><dd>React · Next.js · TypeScript</dd></div><div><dt>Backend</dt><dd>Python · FastAPI · SQL</dd></div><div><dt>Applied AI</dt><dd>Gemini · RAG · LSTM · FinBERT</dd></div></dl>
+  <figure class="system-map" data-system-map aria-labelledby="system-map-caption">
+   <figcaption id="system-map-caption"><span>My engineering stack</span><button type="button" class="map-pause" data-map-pause>Pause motion</button></figcaption>
+   <canvas aria-hidden="true" width="640" height="300"></canvas>
+   <div class="system-controls" role="group" aria-label="Explore technical layers">
+    <button type="button" data-layer="frontend" aria-pressed="true"><span></span>Interface</button>
+    <button type="button" data-layer="backend" aria-pressed="false"><span></span>API &amp; data</button>
+    <button type="button" data-layer="ai" aria-pressed="false"><span></span>Applied AI</button>
+   </div>
+   <p class="map-detail" data-map-description aria-live="polite">React · Next.js · TypeScript</p>
+  </figure>
+  <h2 class="stack-fallback-title">Technical focus</h2>
+  <dl class="stack-fallback"><div><dt>Frontend</dt><dd>React · Next.js · TypeScript</dd></div><div><dt>Backend</dt><dd>Python · FastAPI · SQL</dd></div><div><dt>Applied AI</dt><dd>Gemini · RAG · LSTM · FinBERT</dd></div></dl>
   <div class="hero-facts"><div><strong>8.76</strong><span>CGPA</span></div><div><strong>150+</strong><span>LeetCode problems</span></div></div>
   <p class="hero-credentials">Azure Fundamentals (AZ-900) · AWS Cloud Computing Fundamentals</p>
  </aside>
@@ -173,5 +184,6 @@
 <script src="assets/site.js" defer></script>
 <script src="assets/project-filter.js" defer></script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/system-map.js" defer></script>
 </body>
 </html>

@@ -32,6 +32,8 @@ def main():
                          ("assets/motion.css", "text/css", b"portfolio-hero-arrive"),
                          ("assets/design.css", "text/css", b".work-visual"),
                          ("assets/flow-colors.css", "text/css", b".hero::before"),
+                         ("assets/workbench.css", "text/css", b".system-map"),
+                         ("assets/system-map.js", None, b"function pathPoint"),
                          ("assets/motion.js", None, b"initViewportMotion"),
                          ("assets/project-filter.js", None, b"initProjectFilter"),
                          ("assets/favicon.svg", "image/svg+xml", b"<svg"),
