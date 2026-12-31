@@ -34,6 +34,7 @@ def main():
                          ("assets/flow-colors.css", "text/css", b".hero::before"),
                          ("assets/workbench.css", "text/css", b".system-map"),
                          ("assets/system-map.js", None, b"function pathPoint"),
+                         ("assets/activity.js", None, b"function summarize"),
                          ("assets/motion.js", None, b"initViewportMotion"),
                          ("assets/project-filter.js", None, b"initProjectFilter"),
                          ("assets/favicon.svg", "image/svg+xml", b"<svg"),

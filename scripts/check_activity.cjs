@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {dateKey,daysEnding,summarize}=require('../assets/activity.js');
+const now=new Date('2026-12-31T18:40:00Z');
+assert.equal(dateKey(now),'2027-01-01');
+assert.equal(daysEnding(now).length,14);
+const item=(sha,date,login='aryanassit')=>({sha:sha.repeat(40),author:{login},commit:{author:{date},message:'Fix details\nsecond line'}});
+const a=item('a','2026-12-31T18:35:00Z'),b=item('b','2026-12-31T18:29:00Z'),other=item('c','2026-12-31T18:35:00Z','someone'),old=item('d','2026-12-01T00:00:00Z');
+const d=summarize([a,b,a,other,old,{sha:'e'}],now);
+assert.equal(d.total,2);
+assert.equal(d.days.at(-1).count,1);
+assert.equal(d.days.at(-2).count,1);
+assert.equal(d.recent[0].sha,a.sha);
+assert.equal(d.recent[0].message,'Fix details');
+assert.equal(summarize([],now).total,0);
+console.log('Activity checks passed: India dates, verified username filter, duplicate exclusion, empty results.');

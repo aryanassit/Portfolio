@@ -35,5 +35,8 @@ jobs:
           node scripts/check_motion.cjs
           node --check assets/project-filter.js
           node scripts/check_project_filter.cjs
+          node --check assets/system-map.js
+          node --check assets/activity.js
+          node scripts/check_activity.cjs
       - name: Verify local HTTP delivery
         run: python scripts/check_http.py

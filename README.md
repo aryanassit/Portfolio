@@ -83,3 +83,5 @@ The repository includes a read-only GitHub Actions workflow that runs the same d
 The screen-only editorial art direction is in `assets/design.css`. It layers the existing responsive and print foundations with large typography, square-edged layouts, project-specific schematic illustrations and a restrained forest-green accent. The diagrams are conceptual descriptions of actual functionality, not screenshots or fabricated output. The existing workflow controls update their highlighted stage without extra dependencies.
 
 The flowing multicolor screen palette is layered in `assets/flow-colors.css`: one continuous aurora background, transparent section surfaces and open workflow controls, with static/reduced-motion and forced-color fallbacks. The print view is unchanged.
+
+The homepage includes the original canvas signal map, a real NeuroTrade landing-page image and scoped Portfolio main branch activity. The activity chart has a verified static snapshot, refreshes on visitor request from the public GitHub API, labels AI-assisted work, and retains the snapshot when rate-limited or offline. Run `node scripts/check_activity.cjs` for date/count tests.
