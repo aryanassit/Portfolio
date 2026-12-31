@@ -30,3 +30,30 @@
   transition: none !important;
  }
 }
+
+/* Cross-document view transitions are progressive: no link interception or loader. */
+@view-transition { navigation: auto; }
+.logo { view-transition-name: portfolio-brand; }
+@keyframes portfolio-page-out {
+ to { opacity: .82; transform: translateY(-8px); }
+}
+@keyframes portfolio-page-in {
+ from { opacity: .90; transform: translateY(12px); }
+ to { opacity: 1; transform: none; }
+}
+::view-transition-old(root) {
+ animation: 180ms ease-out both portfolio-page-out;
+}
+::view-transition-new(root) {
+ animation: 360ms var(--motion-ease) both portfolio-page-in;
+}
+::view-transition-group(portfolio-brand) {
+ animation-duration: 300ms;
+ animation-timing-function: var(--motion-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+ @view-transition { navigation: none; }
+ ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) {
+  animation: none !important;
+ }
+}
