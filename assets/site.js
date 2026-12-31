@@ -68,6 +68,7 @@ $$('[data-flow]').forEach(flow => {
    item.setAttribute('aria-pressed',String(active));
   });
   detail.textContent=button.dataset.t;
+  flow.dataset.stage = String(buttons.indexOf(button));
   selectedButton = button;
   if (changed && typeof matchMedia === 'function' &&
       !matchMedia('(prefers-reduced-motion: reduce)').matches &&

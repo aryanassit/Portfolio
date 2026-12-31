@@ -67,13 +67,16 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "assets", "site.js"),
 assert.equal(progress.style.transform, "scaleX(0)");
 assert.equal(first.getAttribute("aria-pressed"), "true");
 assert.equal(detail.textContent, first.dataset.t);
+assert.equal(flow.dataset.stage, "0");
 assert.equal(flow.classList.contains('is-enhanced'), true);
 second.click();
 assert.equal(first.getAttribute("aria-pressed"), "false");
 assert.equal(second.getAttribute("aria-pressed"), "true");
 assert.equal(detail.textContent, second.dataset.t);
+assert.equal(flow.dataset.stage, "1");
 assert.equal(second.key("ArrowRight"), true);
 assert.equal(first.focused, true);
+assert.equal(flow.dataset.stage, "0");
 assert.equal(first.getAttribute("aria-pressed"), "true");
 assert.equal(detail.textContent, first.dataset.t);
 assert.equal(first.key("End"), true);
