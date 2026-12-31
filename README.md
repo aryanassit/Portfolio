@@ -77,3 +77,7 @@ The repository includes a read-only GitHub Actions workflow that runs the same d
 ## Contact
 
 [GitHub](https://github.com/aryanassit) · [LinkedIn](https://linkedin.com/in/aryan-sharma0815)
+
+### Visual system
+
+The screen-only editorial art direction is in `assets/design.css`. It layers the existing responsive and print foundations with large typography, square-edged layouts, project-specific schematic illustrations and a restrained forest-green accent. The diagrams are conceptual descriptions of actual functionality, not screenshots or fabricated output. The existing workflow controls update their highlighted stage without extra dependencies.

@@ -30,6 +30,7 @@ def main():
                          ("assets/styles.css", "text/css", b".architecture-map"),
                          ("assets/site.js", None, b"scheduleScrollUpdate"),
                          ("assets/motion.css", "text/css", b"portfolio-hero-arrive"),
+                         ("assets/design.css", "text/css", b".work-visual"),
                          ("assets/motion.js", None, b"initViewportMotion"),
                          ("assets/project-filter.js", None, b"initProjectFilter"),
                          ("assets/favicon.svg", "image/svg+xml", b"<svg"),
