@@ -1,0 +1,26 @@
+.stars{background-image:none;opacity:calc(.12 + var(--night)*.88);mask-image:linear-gradient(#000 0 52%,transparent 92%)}
+#starfield{display:block;width:100%;height:100%}
+.sun{box-shadow:0 0 36px 10px #fff0a9b0,0 0 100px 34px #ffb67c85,0 0 200px 80px #fa817c60;isolation:isolate;animation:sun-breathe 6s ease-in-out infinite alternate}
+.sun::before{content:"";position:absolute;inset:-23%;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 8deg,#ffdb8a44 0deg,transparent 8deg,transparent 23deg);mask-image:radial-gradient(transparent 27%,#000 48%,transparent 72%);animation:sun-rotate 40s linear infinite}
+@keyframes sun-breathe{to{box-shadow:0 0 50px 15px #fff2b3cc,0 0 130px 44px #ffb67caa,0 0 220px 95px #fa817c70}}
+@keyframes sun-rotate{to{transform:rotate(360deg)}}
+.sky-paused .sun,.sky-paused .sun::before{animation-play-state:paused}
+#sky-toggle{white-space:nowrap;font-size:12px;min-height:32px}
+.arcade-title{padding:16px 24px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.arcade-title h3{margin:4px 0 0;font-size:clamp(22px,3vw,30px);letter-spacing:-.06em;color:#ffe4bf}
+.game-modes{display:flex;gap:4px;border:1px solid #d4d9f62e;border-radius:24px;padding:4px}
+.game-modes button{padding:8px 12px;border:0;border-radius:20px;background:transparent;color:#d8cfe4;font:inherit;font-size:12px;cursor:pointer}
+.game-modes button[aria-pressed=true]{color:#18232e;background:#a7ead6;font-weight:700}
+.game-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.power-track{height:4px;border-radius:6px;background:#ffffff1a;margin-top:6px;overflow:hidden;max-width:100px}
+.power-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f9bd82,#8ae9c2);transition:width .2s}
+.map-wrap canvas{aspect-ratio:900/560;touch-action:manipulation}
+.game-legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:8px 16px;color:#d6cfe3;font-size:11px}
+.game-legend span{display:flex;align-items:center;gap:6px}
+.legend{display:inline-block;width:8px;height:8px;box-shadow:0 0 8px currentColor}
+.crystal{background:#ffdb8c;color:#ffdb8c;transform:rotate(45deg)}
+.charge{background:#86e7ff;color:#86e7ff}
+.drone{background:#ff798b;color:#ff798b;border-radius:50%}
+.win .secondary{margin-top:8px}
+@media(max-width:600px){.arcade-title{padding:16px 12px 0}.game-top .tiny{font-size:9px}.game-top strong{font-size:15px}.game-modes button{padding:6px 10px}.game-legend{padding:8px 12px}.horizon #sky-toggle{font-size:10px;padding:4px}.game-controls{gap:8px}}
+@media(prefers-reduced-motion:reduce){.sun,.sun::before{animation:none}.power-track i{transition:none}}
