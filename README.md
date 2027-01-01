@@ -1,6 +1,6 @@
 # Afterglow Portfolio — Interactive project journey
 
-A buildless portfolio with a project-linked flight map, sunset transitions, 3D project stack, GitHub activity, and a separate supplementary project workroom.
+A buildless portfolio with a project-linked flight map, sunset transitions, 3D project stack, GitHub activity, and inline expandable engineering details.
 
 ## Start locally
 Open a terminal in this folder and run:

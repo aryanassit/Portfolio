@@ -14,3 +14,7 @@ Real-time aerial courier alongside the original Packet Run puzzle. The cached or
 
 ## Integrated project journey
 Signal Flight is now the selected-work navigation surface instead of a separate arcade. Project tabs, hero exploration links, map landmarks and delivered signals share one selection and reveal actual case-study details in the adjacent dossier. Explore is the default; guided routes collect the selected project's packet and deliver it, while manual steering takes control immediately. Completed project landmarks can be revisited without duplicate delivery credit. Challenge mode retains timers, shields and hazards, and case-study content remains readable without completing it. The original Packet Run source and tests remain in the repository, but the separate arcade switch is no longer part of the landing page. Flight heading and deceleration are eased, and project-colored atmospheric accents connect visual states without replacing the site's sunset backdrop.
+
+
+## One-page preview
+All project case studies now live in the selected-work rows using native expandable details, with original screenshots retained. Map links reveal the matching project details without a page change; rows link back to their guided flight. Same-document anchors use native smooth scroll and respect reduced-motion preferences. The former Workroom URL is a compatibility redirect only; glass-shatter markup, CSS and navigation code are removed.
