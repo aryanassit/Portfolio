@@ -1,0 +1,60 @@
+/* The map and case study form one project explorer, not a separate arcade. */
+.journey{--project-light:#ffbf80;position:relative;isolation:isolate}
+.journey::before{content:"";position:absolute;z-index:-1;inset:0 -2vw -4rem;background:radial-gradient(ellipse at 80% 46%,color-mix(in srgb,var(--project-light) 14%,transparent),transparent 55%),radial-gradient(ellipse at 15% 45%,#48b6bd22,transparent 56%);pointer-events:none;transition:background .6s}
+.journey .section-head p{max-width:30rem}
+.journey-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;gap:clamp(8px,3vw,40px);margin:0 0 22px;border-bottom:1px solid #f1e1fb30}
+.journey-path button{border:0;border-bottom:2px solid transparent;border-radius:0;position:relative;display:flex;gap:13px;align-items:center;text-align:left;padding:15px 0 19px;background:transparent;min-width:0;color:#eee4f6;transition:color .3s,border-color .3s,background .3s}
+.journey-path button:hover,.journey-path button[aria-pressed=true]{color:var(--signal);border-bottom-color:var(--signal)}
+.journey-path button i{position:relative;display:block;flex:0 0 12px;width:12px;height:12px;border-radius:100%;background:var(--signal);box-shadow:0 0 18px var(--signal)}
+.journey-path button i::after{content:"";position:absolute;inset:-5px;border:1px solid var(--signal);border-radius:50%;opacity:0;transition:opacity .3s}
+.journey-path button[aria-pressed=true] i::after{opacity:.8}
+.journey-path strong,.journey-path small{display:block}.journey-path strong{font:600 clamp(1rem,2.2vw,1.55rem)/1.15 var(--display);letter-spacing:-.03em}.journey-path small{font-size:.875rem;color:#dbd4e5;margin-top:4px}
+.visit-state{margin-left:auto;color:#a6f4d9;font-size:1.1rem}
+.journey-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(265px,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.journey .flight-panel{border:0;box-shadow:none;border-radius:0;background:none;overflow:visible;min-width:0}
+.journey .flight-head,.journey .flight-hud,.journey .flight-controls,.journey .flight-footer{padding:12px 0}
+.journey .flight-head{padding-top:0}.map-caption{font-size:.875rem;color:#e5d3e8}
+.journey .flight-mode button{border:0;border-radius:0;background:none;color:#d5c9de;padding:8px 10px;border-bottom:1px solid transparent;font-size:.875rem}
+.journey .flight-mode button[aria-pressed=true]{background:none;border-color:var(--project-light);color:var(--project-light);font-weight:600}
+.journey .flight-stage{border-radius:9px;outline:1px solid #d9e6ff30;background:transparent;box-shadow:0 15px 56px #080e2c66,0 0 46px color-mix(in srgb,var(--project-light) 10%,transparent);overflow:hidden}
+.journey .flight-stage:focus-within{outline:2px solid var(--project-light);outline-offset:3px}
+.journey .flight-objective{top:10px;left:10px;border-radius:4px;background:#0c172be8;border:0;border-left:2px solid var(--project-light)}
+.journey .flight-objective span{font-size:.75rem}.journey .flight-objective strong{font-size:1rem}
+.journey .flight-controls{border:0;justify-content:space-between;gap:8px}
+.journey .flight-controls button{border-radius:5px;background:#101b2a55;border-color:#c6e2db35}
+.journey .flight-keys{width:100%;order:3;font-size:.875rem;gap:8px 16px}
+.journey .flight-footer{padding-top:4px;font-size:.875rem;color:#e0d5e5}
+.journey-detail{position:relative;min-width:0;border-left:1px solid #e7d6ef32;padding-left:clamp(20px,2.8vw,36px)}
+.detail-status{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#d4cbe0;font-size:.875rem;min-height:36px}
+#journey-indicator{color:var(--project-light);font-weight:600}
+#journey-progress{white-space:nowrap}
+.journey .journey-project{display:block;padding:14px 0 8px;border:0;min-height:0;scroll-margin-top:80px}
+.journey .journey-project .project-orbit{float:right;width:clamp(72px,8vw,98px);margin:4px 0 10px 14px;opacity:.88}
+.journey-project .project-orbit b{font-size:24px}
+.journey-project .eyebrow{font-size:.8125rem;letter-spacing:.06em;color:var(--project-light)}
+.journey .journey-project h2{font-size:clamp(2.15rem,3.7vw,3.6rem);color:#fff2f1;overflow-wrap:anywhere;margin:12px 0 16px}
+.journey .journey-project p{font-size:1rem;line-height:1.65;color:#eee7f1}
+.journey .journey-project .stack{font-size:.9375rem;color:#d8cedf;line-height:1.6;clear:both;margin-top:20px}
+.journey .journey-project .project-links{gap:10px 18px;margin-top:20px}
+.journey .journey-project .project-links a{font-size:.9375rem;color:var(--project-light)}
+.journey-arrival{border-top:1px solid #f0eafa24;margin-top:24px;padding-top:16px;min-height:70px;color:#e0d7e9;font-size:.875rem;line-height:1.55}
+.journey-route,.journey-next{background:transparent;border:0;border-bottom:1px solid var(--project-light);padding:10px 0;color:var(--project-light);font-weight:600;font-size:.9375rem;min-height:44px;text-align:left}
+.journey-next{margin-left:20px;color:#e6dbeb;border-color:#f1e5fa4a}
+.journey-case-enter{animation:case-enter .42s cubic-bezier(.22,.75,.2,1) both}
+@keyframes case-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.journey-layout{grid-template-columns:1fr;gap:20px}.journey-detail{border-left:0;border-top:1px solid #e7d6ef32;padding:18px 0 0}.journey .journey-project .project-orbit{width:88px}.journey .journey-project h2{font-size:2.7rem}.journey-arrival{min-height:0}.journey .flight-keys{display:flex}.journey .flight-footer{padding-bottom:0}}
+@media(max-width:480px){.journey-path{gap:9px}.journey-path button{gap:6px}.journey-path button i{width:8px;height:8px;flex-basis:8px}.journey-path small{font-size:.75rem}.visit-state{position:absolute;right:1px;top:0;font-size:.85rem}.journey .flight-objective{top:5px;left:5px;padding:4px 7px}.journey .flight-objective span{font-size:.67rem}.journey .flight-objective strong{font-size:.83rem}.journey .flight-controls button{min-height:44px}.journey .flight-pad button{width:38px}.journey .flight-keys{font-size:.75rem}.journey .flight-hud{grid-template-columns:repeat(3,minmax(0,1fr))}.journey .flight-hud span{font-size:.7rem}.journey .flight-hud strong{font-size:1rem}.journey .flight-footer>span{white-space:normal}.journey .section-head{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.journey-case-enter{animation:none}}
+
+/* Small screens: project facts before the game; room for extra links */
+@media (max-width:900px){.journey-layout>.journey-detail{order:-1}}
+@media (max-width:560px){.nav .nav-contact{display:none}.nav nav{gap:14px}.hero-actions{flex-wrap:wrap}}
+
+.world .sun{scale:.62;translate:24vw -6vh;opacity:.85}
+.showcase{padding-block:96px}.showcase h2{margin:0 0 32px}
+.showcase .row{display:grid;grid-template-columns:2fr 3fr;gap:48px;align-items:center;padding:40px 0;border-top:1px solid #ffffff26}
+.showcase .row.plain{grid-template-columns:minmax(0,560px)}
+.showcase h3{font-size:32px;margin:0 0 12px}.showcase .me{opacity:.8;font-size:14px}
+.showcase a{color:#ffd3a6}.showcase img{width:100%;height:320px;object-fit:cover;object-position:top;border-radius:12px;background:#f1e4d5}
+.showcase .row:first-of-type img{object-fit:contain}
+@media (max-width:800px){.showcase{padding-block:56px}.showcase .row{grid-template-columns:1fr;gap:16px}.showcase img{height:220px}.nav nav{gap:10px;font-size:13px}}

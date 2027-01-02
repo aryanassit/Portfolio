@@ -1,0 +1,49 @@
+[hidden]{display:none!important}
+.arcade-switch{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.arcade-switch button,.flight-mode button{color:#d8d6e7;font:inherit;background:#15192d90;padding:12px 20px;border:1px solid #cdb8e83d;border-radius:32px;cursor:pointer;transition:background .2s,transform .2s}
+.arcade-switch button[aria-pressed=true],.flight-mode button[aria-pressed=true]{background:#e7d0b8;color:#202438;font-weight:700;border-color:transparent}
+.arcade-switch button small{display:inline-block;font-size:11px;opacity:.8;margin-left:8px}
+.flight-panel{background:linear-gradient(140deg,#182b3be8,#1f2039ec 48%,#30243ae8);border:1px solid #bbacc850;border-radius:24px;overflow:hidden;box-shadow:0 24px 80px #07091380}
+.flight-head,.flight-hud,.flight-controls,.flight-footer{padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.flight-head h3{font-size:clamp(24px,3vw,40px);line-height:1.1;letter-spacing:-.055em;margin:4px 0;color:#f8e2c4}
+.flight-mode{display:flex;gap:6px}.flight-mode button{padding:8px 14px;font-size:13px}
+.flight-hud{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #fff1}
+.flight-hud span{display:block;font-size:12px;color:#d6cbe5;font-weight:600;letter-spacing:.08em}
+.flight-hud strong{display:block;margin-top:4px;font-size:clamp(19px,3vw,28px);font-variant-numeric:tabular-nums;color:#fff1dd}
+.flight-meter{max-width:134px;height:5px;border-radius:8px;background:#fff1;overflow:hidden;margin-top:5px}
+.flight-meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#85f8df,#dcfbb3);transition:width .1s}
+.flight-meter.boost i{background:linear-gradient(90deg,#a99cff,#f9c88f)}
+.flight-stage{position:relative;background:#0e1b2b;isolation:isolate}
+#flight-map{width:100%;height:auto;display:block;touch-action:none;aspect-ratio:1000/580}
+.flight-objective{position:absolute;top:16px;left:16px;padding:10px 14px;background:#10192be6;border:1px solid #a8f5d650;border-radius:12px;pointer-events:none;box-shadow:0 8px 16px #070b1a55}
+.flight-objective span{display:block;font-size:11px;text-transform:uppercase;color:#bce8dc;letter-spacing:.06em}
+.flight-objective strong{display:block;color:#fff6dd;font-size:17px;margin-top:3px}
+.flight-overlay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#11192b92,#10192b20);pointer-events:auto}
+.flight-dialog{width:min(90%,410px);padding:24px;text-align:center;background:#171d31ed;border:1px solid #e5be8f65;box-shadow:0 12px 60px #030a1bb0;border-radius:20px;backdrop-filter:blur(12px)}
+.flight-dialog h3{margin:8px 0;font-size:clamp(26px,4vw,44px);letter-spacing:-.06em;color:#ffe1b5;line-height:1}
+.flight-dialog p{margin:12px 0 20px;color:#e2dceb;line-height:1.45;font-size:15px}
+.flight-dialog button{border:0;cursor:pointer}
+.flight-controls{flex-wrap:wrap;border-top:1px solid #d3b9cf26}
+.flight-pad,.flight-actions{display:flex;gap:8px}
+.flight-controls button{background:#c4d6ff0c;border:1px solid #d8c8e044;color:#f7e7df;border-radius:12px;min-height:44px;padding:9px 14px;cursor:pointer;font:inherit;touch-action:none}
+.flight-pad button{width:48px;font-size:22px;padding:0}
+.flight-controls button:active,.flight-controls button[aria-pressed=true]{background:#c8f5d8;color:#172533}
+.flight-controls button:disabled{opacity:.4;cursor:default}
+.flight-keys{display:flex;gap:12px;flex-wrap:wrap;color:#cfc5dd;font-size:12px}
+.flight-keys kbd{color:#ffe8b6;font:inherit}
+.flight-footer{padding-top:0;color:#d6cde5;font-size:13px;align-items:start}
+.flight-footer p{margin:0;min-height:1.3em}.flight-footer>span{white-space:nowrap}
+.flight-projects{display:flex;gap:20px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
+.flight-projects a{display:flex;align-items:center;gap:12px;flex:1 1 180px;text-decoration:none;border-bottom:1px solid #d4bbd84a;padding:8px 0;color:#ffebd7}
+.flight-projects i{width:12px;height:12px;border-radius:50%;background:var(--signal);box-shadow:0 0 19px var(--signal)}
+.flight-projects strong,.flight-projects span{display:block}.flight-projects span{font-size:13px;color:#d4c7e0}
+@media(max-width:600px){.flight-head,.flight-hud,.flight-controls,.flight-footer{padding:12px}.flight-hud{gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}.flight-hud span{font-size:9px;letter-spacing:0}.flight-hud strong{font-size:17px}.flight-objective{top:5px;left:5px;padding:5px 8px}.flight-objective span{font-size:9px}.flight-objective strong{font-size:12px}.flight-dialog{padding:12px}.flight-dialog h3{font-size:24px}.flight-dialog p{font-size:12px;margin:6px 0 9px}.flight-dialog .primary{padding:8px 14px;min-height:36px}.flight-keys{display:none}.flight-pad{gap:4px}.flight-pad button{width:36px;min-height:40px}.flight-actions{gap:4px}.flight-controls button:not([data-flight-dir]){padding:8px;font-size:12px}.flight-footer{flex-wrap:wrap}.arcade-switch button{padding:10px 14px}.arcade-switch button small{display:none}}
+@media(prefers-reduced-motion:reduce){.flight-meter i,.arcade-switch button{transition:none}}
+/* Atmospheric light replaces flat gradients with a layered corona and star glow. */
+.stars{opacity:calc(.20 + var(--night)*.8);mask-image:linear-gradient(#000 0 60%,transparent 96%)}
+.sun{background:radial-gradient(circle at 43% 34%,#fffef0 0%,#fff4bb 12%,#ffd48c 38%,#ffad68 65%,#ff7770 93%);box-shadow:0 0 70px 16px #fff0b2ba,0 0 140px 46px #ffbd7fa1,0 0 270px 90px #f77d786b;animation:corona-breathe 6s ease-in-out infinite alternate}
+.sun::before{inset:-35%;background:repeating-conic-gradient(from 0deg,#ffeab56b 0deg,#ffd28028 2deg,transparent 9deg,transparent 16deg);mask-image:radial-gradient(transparent 25%,#000 41%,#0007 48%,transparent 70%);animation:sun-rotate 52s linear infinite}
+.sun::after{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,transparent 56%,#ffd89f35 61%,#fff5cc77 64%,transparent 68%);filter:blur(2px);animation:corona-breathe 6s ease-in-out infinite alternate}
+@keyframes corona-breathe{to{box-shadow:0 0 80px 24px #fff1b6d0,0 0 155px 58px #ffba7baa,0 0 290px 120px #fb8c7b73}}
+.sky-paused .sun::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sun,.sun::before,.sun::after{animation:none}}
