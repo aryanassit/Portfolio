@@ -1,24 +1,25 @@
-# Afterglow Portfolio — Interactive project journey
+# Afterglow Portfolio — Engineering case studies
 
-A buildless portfolio with a project-linked flight map, sunset transitions, 3D project stack, GitHub activity, and inline expandable engineering details.
+A buildless, single-page portfolio with a sunset-to-night background, a custom pixel portrait, real project screenshots, interactive system walkthroughs, and refreshable GitHub repository activity.
 
-## Start locally
-Open a terminal in this folder and run:
+## Run locally
+
     python -m http.server 8000 --directory dist
+
 Open http://localhost:8000 in your browser.
 
-Use a local server (rather than double-clicking index.html) so JavaScript modules load correctly.
-
 ## Deploy to Vercel
-Import the extracted folder into a Git repository and select the Other framework preset. Set Output Directory to dist, with no build command required. The included source is an export of the existing private preview; publishing it elsewhere is your choice.
 
-## Test
-    node tests/signal-flight.cjs
-    node tests/packet-run.cjs
+Import the project into Git and choose the Other framework preset. Set Output Directory to dist. No build command is required.
 
-## Structure
-dist/ — all web assets, HTML, CSS, JS and local vendor libraries
-tests/ — flight and puzzle logic tests
-DESIGN.md — design notes
+## Technical design
 
-The original private hosting identity and Git credentials are not included.
+The active entry point is dist/index.html. Shared style.css and system.css establish the sunset and typography; onepage.css and portfolio.css apply the current layout. site.js manages scroll lighting, stats, spotlight and navigation; sky.js animates stars; case-studies.js implements accessible project tabs, deep links and clickable architecture stages. The older flight and arcade source files are retained for historical reference, but not loaded by the page. Hybrid Malware Analysis is a work in development; its proposed workflow is explicitly distinguished from the implemented projects.
+
+## Checks
+
+    node --check dist/site.js
+    node --check dist/sky.js
+    node --check dist/case-studies.js
+
+The archived arcade tests can also be run, but they aren't part of the current user-facing site.

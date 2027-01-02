@@ -25,7 +25,7 @@ function setupSunset(){
   world.style.setProperty('--sun-top',reduced.matches?'32%':sunTop+'%');world.style.setProperty('--sun-alpha',reduced.matches?.75:alpha);
   world.style.setProperty('--night',stars);world.style.setProperty('--progress',p);
   const phase=p<.23?'Golden hour':p<.46?'Sunset':p<.63?'Blue hour':p<.76?'Midnight':p<.93?'First light':'Sunrise';
-  $('#phase').textContent=phase;document.documentElement.dataset.skyPhase=phase.toLowerCase().replaceAll(' ','-');
+  document.documentElement.dataset.skyPhase=phase.toLowerCase().replaceAll(' ','-');
  }
  const read=()=>scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
  function plain(){queued=false;draw(read())}
@@ -75,11 +75,16 @@ function setupStats(){
  });
 }
 
-function setupInlineCases(){
- const reveal=id=>{const details=document.getElementById('case-'+id);if(details)details.open=true};
- document.addEventListener('click',e=>{const link=e.target.closest('a[data-reveal-case]');if(link&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey)reveal(link.dataset.revealCase)});
- const fromHash=()=>{const id=location.hash.slice(1);if(['mockstar','neurotrade','fintrack'].includes(id))reveal(id)};
- addEventListener('hashchange',fromHash);fromHash();
+function setupCompactNav(){
+ const header=$('.compact-nav'),button=$('.nav-toggle');if(!header||!button)return;
+ const narrow=matchMedia('(max-width: 790px)');let open=false;
+ const setOpen=(value,restore=false)=>{open=value;button.setAttribute('aria-expanded',String(open));header.classList.toggle('menu-open',open);if(restore)button.focus()};
+ header.classList.add('nav-ready');button.hidden=false;
+ button.addEventListener('click',()=>setOpen(!open));
+ header.querySelector('nav').addEventListener('click',e=>{if(open&&e.target.closest('a'))setOpen(false)});
+ document.addEventListener('keydown',e=>{if(open&&e.key==='Escape')setOpen(false,true)});
+ document.addEventListener('click',e=>{if(open&&!header.contains(e.target))setOpen(false)});
+ narrow.addEventListener?.('change',()=>setOpen(false));
 }
-if(typeof document!=='undefined'){setupSunset();setupFlashlight();setupStats();setupInlineCases();}
+if(typeof document!=='undefined'){setupSunset();setupFlashlight();setupStats();setupCompactNav();}
 if(typeof module!=='undefined'){module.exports={dayRange,indiaDay}}
